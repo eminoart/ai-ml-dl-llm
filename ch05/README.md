@@ -1,6 +1,6 @@
 # 5장. 새 불량은 LLM에게 그림만 보여 주면 될까
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/v1.0/ch05/ch05.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch05/ch05.ipynb)
 
 실습 장소: 구글 코랩(브라우저)
 

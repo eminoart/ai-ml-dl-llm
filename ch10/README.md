@@ -1,6 +1,6 @@
 # 10장. 위험 장면을 찾는 데 영상 LLM이 필요한가
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/v1.0/ch10/ch10.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch10/ch10.ipynb)
 
 실습 장소: 구글 코랩(브라우저)
 

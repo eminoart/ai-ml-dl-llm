@@ -2,13 +2,13 @@
 import os
 import sys
 
-# 예제 저장소 주소와 책에 맞춘 태그(태그 이름은 출간 때 확정)
+# 예제 저장소 주소와 받을 브랜치(main: 저장소의 최신 코드)
 REPO_URL = "https://github.com/eminoart/ai-ml-dl-llm.git"
-REPO_TAG = "v1.0"
+REPO_BRANCH = "main"
 REPO_DIR = "/content/ml-review"
 
 if not os.path.exists(REPO_DIR):  # 이미 받았으면 건너뛴다
-    !git clone -q --depth 1 --branch {REPO_TAG} {REPO_URL} {REPO_DIR}
+    !git clone -q --depth 1 --branch {REPO_BRANCH} {REPO_URL} {REPO_DIR}
 # -q는 설치 메시지를 숨긴다. 이미 쓰던 패키지를 바꿔 깔 때는 빼고
 # 재시작 안내가 뜨는지 본다
 %pip install -q koreanize-matplotlib==0.1.1

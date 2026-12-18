@@ -1,6 +1,6 @@
 # 12장. "왜 이 모델이죠?"에 무엇으로 답할까
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/v1.0/ch12/ch12.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch12/ch12.ipynb)
 
 실습 장소: 구글 코랩(브라우저)
 

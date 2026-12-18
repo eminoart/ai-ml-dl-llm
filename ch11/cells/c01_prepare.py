@@ -3,13 +3,13 @@
 import os
 import sys
 
-# 예제 저장소 주소와 책에 맞춘 태그(태그 이름은 출간 때 확정)
+# 예제 저장소 주소와 받을 브랜치(main: 저장소의 최신 코드)
 REPO_URL = "https://github.com/eminoart/ai-ml-dl-llm.git"
-REPO_TAG = "v1.0"
+REPO_BRANCH = "main"
 REPO_DIR = "/content/ml-review"
 
 if not os.path.exists(REPO_DIR):  # 이미 받았으면 건너뛴다
-    !git clone -q --depth 1 --branch {REPO_TAG} {REPO_URL} {REPO_DIR}
+    !git clone -q --depth 1 --branch {REPO_BRANCH} {REPO_URL} {REPO_DIR}
 # 한글 글꼴, 키워드 검색(bm25s), 6장 형태소 분석기를 설치한다.
 # 벡터 검색(sentence-transformers)·그래프(networkx)는 코랩에 있다
 %pip install -q koreanize-matplotlib==0.1.1 bm25s==0.3.17

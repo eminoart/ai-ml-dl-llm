@@ -1,6 +1,6 @@
 # 7장. 리뷰 수만 건, LLM에게 맡길 만한가
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/v1.0/ch07/ch07.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch07/ch07.ipynb)
 
 실습 장소: 구글 코랩(브라우저)
 

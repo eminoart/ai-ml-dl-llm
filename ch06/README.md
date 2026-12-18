@@ -1,6 +1,6 @@
 # 6장. 불만 리뷰를 단어 빈도만으로 골라낼 수 있을까
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/v1.0/ch06/ch06.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch06/ch06.ipynb)
 
 실습 장소: 구글 코랩(브라우저)
 

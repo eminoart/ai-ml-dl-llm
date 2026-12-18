@@ -1,6 +1,6 @@
 # 0장. 실습 환경: 이 책을 코랩 무료 GPU로 끝낼 수 있을까
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/v1.0/ch00/ch00.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch00/ch00.ipynb)
 
 실습 장소: 구글 코랩(브라우저)
 

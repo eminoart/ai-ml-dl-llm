@@ -1,6 +1,6 @@
 # 8장. '예'와 '아니요'를 알아듣는 데 딥러닝이 필요한가
 
-[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/v1.0/ch08/ch08.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch08/ch08.ipynb)
 
 실습 장소: 구글 코랩(브라우저)
 
