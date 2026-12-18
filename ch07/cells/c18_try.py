@@ -31,7 +31,7 @@ new_runs = run_scores(answers, y_by_row, lambda y, p: cost_1000(
 new_llm = new_runs["가정 비용"]
 same_flag = morph_test[rows_1000] >= cut6
 same_base = cost_1000(y_1000, same_flag, missed=MISSED)
-# LLM은 같은 1,000건 짝지은 부트스트랩도 새 금액으로(결정 145)
+# LLM은 같은 1,000건 짝지은 부트스트랩도 새 금액으로
 mid_run = int(new_runs.sort_values("가정 비용").iloc[1]["회차"])
 mine = answers.loc[answers["run"] == mid_run, "pred"]
 pair = [row_costs(y_1000, p, REVIEW_COST, MISSED)

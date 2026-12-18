@@ -118,7 +118,7 @@ REVIEW_COST = 1_000
 # 불만 리뷰를 놓쳐 대응하지 못한 한 건의 손해
 MISSED_COMPLAINT = 5_000
 
-# 6장 0번 기준선 단어 목록(책이 고름, 결정 137)
+# 6장 0번 기준선 단어 목록(책이 고름)
 # 학습 세트에서 별점 쪽마다 자주 나온 띄어쓰기 단위 상위 300개를 보고
 # 평가·감정을 나타내는 말의 줄기만 쪽마다 20개 골랐다(ㅠ·ㅎ 같은
 # 글자는 넣지 않음). 테스트 세트는 보지 않았다
@@ -148,7 +148,7 @@ PUBLIC_MODEL = ("cringepnh/koelectra-korean-shopping-rating",
 # DISABLE_SAFETENSORS_CONVERSION=1을 켬). 받는 양 small 약 57MB
 BIN_ONLY = {SMALL_MODEL[0], BASE_MODEL[0]}  # 8장 AUDIO_MODEL도 더한다
 
-# 7장 미세 조정 설정(결정 139)
+# 7장 미세 조정 설정
 FT_ROWS = 20_000  # 학습 세트에서 층화로 뽑는 리뷰 수
 FT_VALID_ROWS = 5_000  # 에폭·임곗값을 고를 검증 세트 표본
 FT_EPOCHS = 2
@@ -161,7 +161,7 @@ CONTAM_ROWS = 2_000  # 책이 만든 오염: 학습에 섞을 테스트 리뷰 �
 # 미세 조정한 모델에 넣어 볼 책이 만든 예문(6장 순서 예문 두 개)
 PROBE_TEXTS = ("가격은 별로인데 맛은 좋아요", "맛은 별로인데 가격은 좋아요")
 
-# 7장 LLM 리뷰 분류(결정 141·143)
+# 7장 LLM 리뷰 분류
 LLM_VALID_ROWS = 200  # zero/few-shot을 고를 검증 표본
 LLM_TEST_ROWS = 1_000  # 테스트 층화 표본
 LLM_RUNS = 3  # 같은 표본을 묻는 횟수
@@ -192,10 +192,10 @@ SPEECH_FOLDER = "speech_commands_v0.02"  # data/ 아래 풀 폴더 이름
 SPEECH_TIMEOUT = 60  # 초
 SAMPLE_RATE = 16_000  # 녹음의 표본화율(1초 = 16,000개 숫자)
 
-# 8장 알아들을 네 갈래(결정 151). '모르는 말'은 yes·no가 아닌 33단어,
+# 8장 알아들을 네 갈래. '모르는 말'은 yes·no가 아닌 33단어,
 # '무음'은 배경 잡음 파일에서 책이 자른 1초 조각
 ARS_LABELS = ("yes", "no", "모르는 말", "무음")
-# 채점에 쓰는 ARS 대답 비율(결정 152). 책이 정한 가정
+# 채점에 쓰는 ARS 대답 비율. 책이 정한 가정
 ARS_RATIO = {"yes": 0.40, "no": 0.40, "모르는 말": 0.15, "무음": 0.05}
 TRAIN_PER_LABEL = 1_000  # 학습: 공식 학습 몫에서 갈래마다
 VALID_ROWS = 900  # 검증: 공식 검증 목록에서 ARS 비율로(yes가 397개뿐)
@@ -207,7 +207,7 @@ NOISE_PARTS = {"학습": (0.0, 0.8), "검증": (0.8, 0.9),
 # 그림에 쓰는 두 녹음(서로 다른 화자, 둘 다 1초 그대로)
 PICTURE_CLIPS = ("yes/004ae714_nohash_0.wav", "no/012c8314_nohash_0.wav")
 
-# 8장 가정 비용(원, 결정 153). 출처 없는 책의 가정
+# 8장 가정 비용(원). 출처 없는 책의 가정
 RIGHT_COST = 0  # 맞게 알아듣고 바로 처리
 HANDOVER_COST = 500  # 상담원에게 넘김(무엇을 말했든 같음)
 WRONG_COST = 5_000  # 잘못 알아듣고 처리(예를 아니요로 등)

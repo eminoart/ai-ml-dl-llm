@@ -18,7 +18,7 @@ for label in (1, 0):
     for i in picks[:2]:
         print(f"  별점 {test['star'].iloc[i]}점 · 불만 확률 "
               f"{proba[i]:.2f} · \"{mask(texts[i])}\"")
-# 참고(결정 130): 의심 리뷰를 빼고 다시 채점. 판정은 원래 라벨로
+# 참고: 의심 리뷰를 빼고 다시 채점. 판정은 원래 라벨로
 keep = np.ones(len(y_test), dtype=bool)
 keep[suspects] = False
 print(f"의심 {len(suspects):,}건을 빼면 1,000건당 가정 비용:")

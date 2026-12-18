@@ -47,7 +47,7 @@ llm_row = method_row("제미나이", f"제미나이 영상({llm_middle}회차)",
                      f"${fee_minute:.5f} / 약 {won(fee_month):,}원",
                      "장면마다 이유 문장(맞는지는 따로 확인)")
 rows = {"움직임 규칙": base, "임베딩 찾기": deep, "제미나이": llm_row}
-# 다시 뽑기(결정 145·E42, 5,000번, seed 42): 정답 사건은 두 방법을
+# 다시 뽑기(·E42, 5,000번, seed 42): 정답 사건은 두 방법을
 # 짝지어, 다시 볼 구간은 방법마다 따로(층을 나눔)
 boots = {name: bootstrap_events(found[name]["main"],
                                 found["움직임 규칙"]["main"], seconds)

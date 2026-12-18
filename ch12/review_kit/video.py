@@ -1,6 +1,6 @@
 """10장 영상: 합성 창고 영상·프레임 뽑기·장면 찾기 채점·제미나이
 
-영상은 책의 코드가 만든 합성 영상이다(결정 166). 천장에 고정한 카메라가
+영상은 책의 코드가 만든 합성 영상이다. 천장에 고정한 카메라가
 바닥을 내려다본 장면으로, 가운데 가로 통로를 지게차가 오가고 사람이
 통로를 건넌다. 각본(config.VIDEOS)과 seed가 같으면 같은 프레임이 나오고
 정답 구간은 영상을 만든 코드가 계산한다. 실제 카메라와 달리 질감·가림·
@@ -808,7 +808,7 @@ def bootstrap_events(a, b, seconds, n=5000, seed=42):
 
     층을 나눠 뽑는다(결정 E42): 정답 사건은 두 방법의 놓침 차이를
     짝지어, 다시 볼 구간은 방법마다 제 개수만큼 따로. 기준선(fixed)의
-    다시 볼 시간은 고정값이라 뽑지 않는다. 95% 구간(결정 145)
+    다시 볼 시간은 고정값이라 뽑지 않는다. 95% 구간
     """
     per_second = config.REVIEW_HOUR_COST / 3600  # 다시 보는 1초 값
     miss_a = np.where(a["caught"], 0, config.MISS_COST)
@@ -870,7 +870,7 @@ def cost_range(runs, truths, seconds, tol=config.MATCH_TOL):
 
 
 def judge_video(row, base, boot):
-    """판정(결정 118·145): 두 범위가 겹치면 흔들림 안, 겹치지 않아도
+    """판정: 두 범위가 겹치면 흔들림 안, 겹치지 않아도
     층을 나눈 부트스트랩 95% 구간이 0을 품으면 흔들림 안"""
     check = {"method": row["name"], "kind": row["kind"],
              "short": row.get("short", row["name"]),

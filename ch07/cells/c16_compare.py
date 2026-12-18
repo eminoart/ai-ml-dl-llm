@@ -37,12 +37,12 @@ llm_row = {"name": f"LLM(제미나이 {kind}-shot, {n_llm} × "
            "fee": f"${fee_1000:.3f}(약 {won(fee_1000):,}원)",
            "time": f"- / {seconds_text(middle['호출 초'])}(호출)"}
 # 표본으로만 잰 LLM은 같은 1,000건을 6장 답과 짝지어 다시 뽑는다
-# (결정 145, 가운데 회차, 5,000번, seed 42). 구간이 0을 품으면 흔들림 안
+# (가운데 회차, 5,000번, seed 42). 구간이 0을 품으면 흔들림 안
 llm_pred = answers.loc[answers["run"] == middle["회차"], "pred"]
 pair = [row_costs(y_1000, p, REVIEW_COST, MISSED_COMPLAINT)
         for p in (llm_pred, same6["morph"])]
 llm_row["bootstrap"] = bootstrap_diff(*pair)
-# 판정 칸: 3부 기준선(6장 형태소 단위)과 견준다(결정 118)
+# 판정 칸: 3부 기준선(6장 형태소 단위)과 견준다
 ft_check, llm_check = judge(ft_row, base6), judge(llm_row, base6)
 ft_row["verdict"], llm_row["verdict"] = (ft_check["result"],
                                          llm_check["result"])

@@ -33,7 +33,7 @@ deep = method_row("wav2vec2-base 임베딩 + 로지스틱", "딥러닝", w2v_pic
                   w2v_folds, w2v_run)
 deep["short"] = "딥러닝"
 # LLM: 세 회차 중 가운데, 범위는 세 회차의 최소~최대. 같은 1,000건을
-# 기준선 답과 짝지어 다시 뽑는다(결정 145, 5,000번, seed 42)
+# 기준선 답과 짝지어 다시 뽑는다(5,000번, seed 42)
 order = llm["runs"]["가정 비용"]
 llm_row = {"name": f"LLM(제미나이, {len(test_ids):,}건 × "
                    f"{len(order)}회)", "kind": "LLM", "short": "LLM",
@@ -45,7 +45,7 @@ llm_row = {"name": f"LLM(제미나이, {len(test_ids):,}건 × "
            "time": f"- / {wait.median():.2f}초(호출)"}
 llm_row["bootstrap"] = bootstrap_diff(*(
     ars_costs(y_test, pick["done"]) for pick in (llm, mfcc_pick)))
-# 판정 칸: 4부 기준선(MFCC 대표)과 견준다(결정 118·145)
+# 판정 칸: 4부 기준선(MFCC 대표)과 견준다
 deep_check, llm_check = judge(deep, base), judge(llm_row, base)
 deep["verdict"], llm_row["verdict"] = (deep_check["result"],
                                        llm_check["result"])

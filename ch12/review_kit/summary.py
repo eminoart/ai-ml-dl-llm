@@ -16,15 +16,17 @@ COST = "1,000건당 가정 비용(원)"
 
 
 def spec(chapter, task, question, metric, base, base_row, data, slots,
-         scenario=None, people=None, wait=None, higher=False):
+         scenario=None, people=None, wait=None, higher=False, when=None):
     """종합 표 한 줄의 틀. slots: (칸, 판정 번호, 고를 때 이름)
 
     people: (사람 대비 판정 번호들, 다시 잴 일)
     higher: 주 지표가 클수록 좋은가(기록의 higher_is_better와 대조)
+    when: 고른 방법 뒤에 붙일 짧은 조건(그 장 '다시 볼 조건'을 줄임)
     """
     return dict(key=(chapter, scenario), task=task, question=question,
                 metric=metric, base=base, base_row=base_row, data=data,
-                slots=slots, people=people, wait=wait, higher=higher)
+                slots=slots, people=people, wait=wait, higher=higher,
+                when=when)
 
 
 # 판정 질문은 장 제목 물음 그대로(9장 둘·11장은 바뀐 판정 질문)
@@ -37,7 +39,7 @@ ROWS = [
          "결함 8종 평균 재현율", "손 특징",
          "전통 ML(손 특징 + 부스팅(무게 반비례))", "공개",
          [("딥러닝", 0, "작은 CNN"), ("LLM", 2, "LLM")], "8종 분류",
-         higher=True),
+         higher=True, when="재검 비용 크면 다시 봄"),
     spec(5, "웨이퍼 새 불량(5장)", "새 불량은 LLM에게 그림만 보여 주면 될까",
          "Donut 재현율", "손 특징(예시 1장)", None, "공개",
          [("LLM", 0, "LLM(사람 재검)")], "새 불량", higher=True),
@@ -73,8 +75,8 @@ ROWS = [
 ]
 OUT_OF_VERDICT = {11: "문서 전부 넣기(판정 밖)"}  # 비교용 줄, 판정 밖
 COLUMNS = ["의뢰(장)", "판정 질문", "주 지표(단위)", "기준 방법", "딥러닝",
-           "LLM", "사람 대비", "고른 방법", "근거 숫자", "데이터", "상태",
-           "출처"]
+           "LLM", "사람 대비", "고른 방법", "다시 볼 조건", "근거 숫자",
+           "데이터", "상태", "출처"]
 COLUMN_NOTE = ("칸: 9장 받아쓰기는 딥러닝 = whisper-small(대 tiny), LLM = "
                "제미나이(대 small) · 11장은 딥러닝 = 벡터, LLM = 지식그래프 "
                "· 사람 대비 = 10·11장 사람이 전부 하는 기준선과 견준 결과")
@@ -179,6 +181,9 @@ def summary_row(record, row_spec):
         row[slot[0]], row[f"_{slot[0]} 숫자"] = result, value
         evidence.append(f"{slot[0]} {said}")
         chosen = slot[2] if result == "이김" else chosen
+        if slot[1] is not None:  # 규칙 표기를 그대로 읽으면 안 되는 칸
+            row[f"_{slot[0]} 주의"] = part["checks"][slot[1]].get(
+                "caveat")
     if record["chapter"] in OUT_OF_VERDICT:
         name = OUT_OF_VERDICT[record["chapter"]]
         evidence.append("(판정 밖) 전부 넣기 "
@@ -197,7 +202,10 @@ def summary_row(record, row_spec):
         row["상태"] = wait[1]
     if row["LLM"] == "대기":
         chosen = "대기"
+    if row_spec["when"]:
+        chosen = f"{chosen}({row_spec['when']})"
     row["고른 방법"], row["근거 숫자"] = chosen, " · ".join(evidence)
+    row["다시 볼 조건"] = part.get("revisit") or "-"
     return row
 
 
@@ -257,6 +265,26 @@ def summary_table(rows, read=None, mine=None):
     return table
 
 
+def has_caveat(row, kind):
+    """그 칸에 '규칙 표기를 그대로 읽으면 안 되는 이유'가 있는가"""
+    note = row.get(f"_{kind} 주의")
+    return isinstance(note, str) and bool(note)
+
+
+CAVEAT_HEAD = "*: 규칙 표기와 본문 해석이 다름"
+
+
+def caveat_lines(table, kinds=("딥러닝", "LLM")):
+    """지도 아래에 찍을 '*' 칸 설명(장별 한 줄)"""
+    lines = []
+    for _, row in table.iterrows():
+        for kind in kinds:
+            if has_caveat(row, kind):
+                lines.append(f"{CAVEAT_HEAD} — {row['의뢰(장)']} "
+                             f"{kind}: {row[f'_{kind} 주의']}")
+    return lines
+
+
 COLORS = {"이김": "#7a5af5", "흔들림 안": "#d9d9d9", "짐": "#f6c9a8",
           "해당 없음": "#ffffff", "대기": "#ffffff"}
 HEAD_NOTE = {"딥러닝": "벡터 검색", "LLM": "지식그래프"}
@@ -273,7 +301,8 @@ def verdict_map(table, title="어디서 값을 했나(이 책의 데이터·가�
                 (x, y), 0.96, 0.92, color=COLORS[result],
                 ec="#888888", hatch="//" if result == "대기" else None))
             value = row.get(f"_{kind} 숫자")
-            label = result if is_blank(value) else f"{result}\n{value}"
+            mark = result + ("*" if has_caveat(row, kind) else "")
+            label = mark if is_blank(value) else f"{mark}\n{value}"
             ax.text(x + 0.48, y + 0.46, label, ha="center", va="center",
                     fontsize=9, color="white" if result == "이김"
                     else "black")
@@ -298,10 +327,15 @@ def verdict_map(table, title="어디서 값을 했나(이 책의 데이터·가�
                                      hatch="//" if k == "대기" else None)
                        for k in keys], labels=keys, ncol=len(keys),
               loc="upper center", bbox_to_anchor=(0.5, 0), frameon=False)
-    fig.text(0.99, 0.01, "칸 숫자는 그 장 단위 · 줄끼리 견주지 않음",
-             ha="right", fontsize=8)
+    notes = caveat_lines(table)
+    small = "칸 숫자는 그 장 단위 · 줄끼리 견주지 않음"
+    if notes:
+        small += " · *: 규칙 표기와 본문 해석이 다름(아래 줄)"
+    fig.text(0.99, 0.01, small, ha="right", fontsize=8)
     fig.tight_layout()
     plt.show()
+    for line in notes:
+        print(line)
 
 
 def markdown(table):
@@ -342,6 +376,14 @@ def compare_block(row):
     return "**세 방법 비교**\n\n" + markdown(pd.DataFrame(row["_table"]))
 
 
+def verdict_block(verdict):
+    """판정 칸: 세 마디(여러 줄)면 목록으로, 옛 한 줄이면 그대로"""
+    lines = verdict.splitlines()
+    if len(lines) == 1:
+        return f"**판정 한 줄**: {verdict}"
+    return "**판정 한 줄**\n\n" + "\n".join(f"- {x}" for x in lines)
+
+
 def report_section(row):
     """보고서 README의 의뢰 한 절"""
     part = row["_part"]
@@ -361,7 +403,7 @@ def report_section(row):
         f"<small>{row['출처']} · 실행 {part.get('date', '-')} · 표본 수·"
         "반복 범위는 그 장 표 아래 작은 줄</small>",
         f"**판정 규칙**: {rule}",
-        f"**판정 한 줄**: {part['verdict']}",
+        verdict_block(part["verdict"]),
         "**한계**: " + " · ".join(limits + [WRITE.format(
             "가정 단가를 어디서 가져왔나, 실제 데이터로 다시 재야 하나")]),
         "**다음에 할 일**: " + WRITE.format("무엇을 다시 잴지 한 줄"),

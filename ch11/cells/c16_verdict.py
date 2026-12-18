@@ -1,7 +1,7 @@
 # c16_verdict
 import datetime
 from review_kit import GEMINI_MODEL, is_win, save_compare
-from review_kit.compare import boot_text, topic
+from review_kit.compare import boot_text, topic, verdict_lines
 
 # 짧은 길도 이 셀로: 책이 저장한 찾은 문단과 답으로 비교표를 만든다
 # (채점 80문항은 score_ids. c06의 ids(100문항)를 덮지 않는다)
@@ -82,47 +82,62 @@ rt.cost_bars([rows[m] for m in order], config.HUMAN_BASELINE,
              "채점 질문 80개, 1,000문항당 가정 비용")
 
 
-def outcome(check):
-    """판정 결과를 문장 끝말로"""
+
+def cost_said(check, boot):
+    """BM25보다 비용이 줄었는지를 쉬운 말로(규칙 표기는 괄호에만)"""
+    gap = f"95% 구간 {boot['low']:+,}~{boot['high']:+,}원"
     if is_win(check):
-        return "흔들림 범위를 넘어 이겨 씁니다"
+        return f"비용을 흔들림 범위를 넘어 줄였습니다({gap})"
     if check["result"] == "흔들림 안":
-        return "흔들림 범위 안이라 이겼다고 할 수 없습니다"
-    return "필요 없습니다(BM25가 범위를 넘어 더 쌈)"
+        return ("BM25보다 비용을 줄였다고 할 수 없습니다(규칙 표기 "
+                f"'흔들림 안', 짝지은 층별 다시 뽑기 {gap})")
+    return f"비용이 흔들림 범위를 넘어 더 듭니다({gap})"
 
 
-def cost_text(row):
-    return f"{row['cost']:,}원(답 3회 {row['low']:,}~{row['high']:,}원)"
+def verdict_parts(checks, all_checks, rows, boots, human):
+    """판정 세 마디(본 차이 / 고른 방법 / 다시 볼 조건)"""
+    names = {"bm25": "BM25", "vector": "벡터 검색",
+             "graph": "지식그래프"}
+    costs = ", ".join(f"{names[m]} {rows[m]['cost']:,}원" for m in names)
+    seen = [f"1,000문항당 가정 비용은 {costs}입니다. 다중 홉 완전 "
+            f"재현은 BM25 {rows['bm25']['full']}, 지식그래프 "
+            f"{rows['graph']['full']}입니다."]
+    for m in ("vector", "graph"):
+        word = names[m] + topic(names[m])
+        seen.append(f"{word} {cost_said(checks[m], boots[m])}.")
+    people = f"사람이 전부 직접 찾는 기준선({human:,}원)"
+    cheap = [names[m] for m in names if is_win(all_checks[m])]
+    if cheap:
+        seen.append(f"{people}보다 {'·'.join(cheap)}의 비용이 범위를 "
+                    "넘어 적습니다.")
+    else:
+        seen.append(f"세 검색 모두 {people}보다 싸다고 할 수 없습니다.")
+    full, base = rows["full"], rows["bm25"]
+    if boots["full"]["high"] < 0:
+        side = "BM25보다 비용이 범위를 넘어 적지만"
+    elif boots["full"]["low"] > 0:
+        side = "BM25보다 비용이 범위를 넘어 더 들고"
+    else:
+        side = "BM25와 비용을 가를 수 없고"
+    seen.append(f"(판정 밖) 문서 전부 넣기는 {full['cost']:,}원으로 "
+                f"{side}, 질문마다 {full['tokens']}토큰을 넣습니다"
+                f"(BM25 {base['tokens']}토큰). 문서가 작을 때만 쓸 수 "
+                "있는 비교용 줄입니다.")
+    won = [names[m] for m in ("vector", "graph") if is_win(checks[m])]
+    if won:
+        pick = f"{'·'.join(won)}입니다."
+    elif "BM25" in cheap:
+        pick = "BM25입니다. 지식그래프는 쓰지 않습니다."
+    else:
+        pick = ("지식그래프는 쓰지 않고, 세 검색 중 하나를 고르는 일은 "
+                "보류합니다(사람이 전부 찾는 것과 가를 수 없음).")
+    revisit = ("가상 사내 문서로 잰 결과라, 팀원이 실제로 물을 질문을 "
+               "유형별로 적고 실제 문서로 다시 잽니다.")
+    return verdict_lines(" ".join(seen), pick, revisit), revisit
 
 
-graph_line = (
-    f"사내 문서 질문(가상 회사 문서)에 지식그래프는 "
-    f"{outcome(checks['graph'])}. 1,000문항당 가정 비용 BM25 "
-    f"{cost_text(base)} 대 그래프 {cost_text(rows['graph'])}, 다중 홉 "
-    f"완전 재현 {base['full']} 대 {rows['graph']['full']}, 그래프 "
-    f"만들기 호출 {build['calls']}번, 짝지은 층별 다시 뽑기 "
-    f"{boot_text(boots['graph'])}.")
-vector_line = (f"벡터 검색(e5-small)은 {outcome(checks['vector'])}. "
-               f"{cost_text(rows['vector'])}, "
-               f"{boot_text(boots['vector'])}.")
-cheap = [methods[m][0] for m in ("bm25", "vector", "graph")
-         if is_win(all_checks[m])]
-people = f"사람이 전부 직접 찾는 기준선({config.HUMAN_BASELINE:,}원)"
-if cheap:
-    all_line = f"{people}보다 범위를 넘어 싼 검색은 {'·'.join(cheap)}입니다."
-else:
-    all_line = f"세 검색 모두 {people}보다 싸다고 할 수 없습니다."
-if boots["full"]["high"] < 0:
-    side = "BM25보다 범위를 넘어 싸지만"
-elif boots["full"]["low"] > 0:
-    side = "BM25보다 범위를 넘어 비싸고"
-else:
-    side = "BM25와 흔들림 범위 안이고"
-full_line = (f"(판정 밖) 문서 전부 넣기는 {cost_text(rows['full'])}으로 "
-             f"{side}, 질문마다 {rows['full']['tokens']}토큰을 넣습니다"
-             f"(BM25 {base['tokens']}토큰). 문서가 작을 때만 쓸 수 있는 "
-             "비교용 줄입니다.")
-verdict = f"{graph_line} {vector_line} {all_line} {full_line}"
+verdict, revisit = verdict_parts(checks, all_checks, rows, boots,
+                                 config.HUMAN_BASELINE)
 print(verdict)
 # 면접 답변: 질문 유형부터, 이긴 방법과 그 값
 multi = rt.type_counts(tests)["다중 홉"]
@@ -159,6 +174,7 @@ record = rt.record_rag_verdict(
     data=f"책이 만든 가상 회사 문서 {len(docs)}개(문단 "
          f"{len(passages)}개), 질문 예시 {len(shown)}·채점 {len(tests)}",
     checks=[*checks.values(), *all_checks.values()], stage="최종",
+    revisit=revisit,
     assumptions={
         **rt.data_versions(),
         "유형": rt.type_counts(tests),

@@ -1,9 +1,34 @@
 from review_kit import (bootstrap_diff, close_limit, is_close, is_win,
                         one_sample_step, record_verdict)
-from review_kit.compare import judge, reason_text
+from review_kit.compare import judge, verdict_lines
 from review_kit.score import row_costs
 
-# 판정 규칙(결정 118): 형태소 단위가 띄어쓰기 단위를 흔들림 범위를
+
+def verdict_parts(check, space_row, morph_row):
+    """판정 세 마디(본 차이 / 고른 방법 / 다시 볼 조건)"""
+    gap = abs(check["overlap"])
+    if is_win(check):
+        said = (f"형태소 단위로 나누면 비용이 흔들림 범위를 넘어 "
+                f"줄었습니다(범위 사이 {gap:,}원).")
+    elif check["result"] == "흔들림 안":
+        said = ("형태소 단위로 나눠도 비용을 줄였다고 할 수 없습니다"
+                "(규칙 표기 '흔들림 안').")
+    else:
+        said = (f"형태소 단위로 나누면 비용이 흔들림 범위를 넘어 "
+                f"늘었습니다(범위 사이 {gap:,}원).")
+    seen = (f"1,000건당 가정 비용은 띄어쓰기 단위 "
+            f"{space_row['cost_1000']:,}원, 형태소 단위 "
+            f"{morph_row['cost_1000']:,}원입니다. {said}")
+    base = morph_row if is_win(check) else space_row
+    pick = (f"{base['short']} 단어 빈도 모델(TF-IDF + 로지스틱)을 3부 "
+            "기준선으로 고릅니다. 딥러닝·LLM은 이 줄을 넘어야 씁니다"
+            "(7장).")
+    revisit = ("불만 비율 50%는 배포처가 맞춘 값이라, 실제 리뷰의 불만 "
+               "비율에서는 가정 비용과 임곗값을 다시 잽니다.")
+    return verdict_lines(seen, pick, revisit), revisit
+
+
+# 판정 규칙: 형태소 단위가 띄어쓰기 단위를 흔들림 범위를
 # 넘어 이겨야 '형태소 분석이 필요'. 이긴 쪽이 3부 기준선이 된다
 by_short = {row.get("short"): row for row in rows}
 space_row = by_short["띄어쓰기 단위"]
@@ -11,21 +36,9 @@ morph_row = by_short["형태소 단위"]
 check = judge(morph_row, space_row)
 need = is_win(check)
 base_row = morph_row if need else space_row
-if need:
-    how = "흔들림 범위를 넘어 나아져 씁니다"
-elif check["result"] == "흔들림 안":
-    how = "흔들림 범위 안이라 이 데이터에서는 필요 없습니다"
-else:
-    how = "띄어쓰기 단위보다 나빠 쓰지 않습니다"
-verdict = (f"불만 리뷰 고르기의 3부 기준선은 {base_row['short']} "
-           f"단어 빈도 모델입니다. 형태소 분석은 {how}. 1,000건당 "
-           f"가정 비용: 띄어쓰기 단위 {space_row['cost_1000']:,}원"
-           f"(흔들림 {space_row['low']:,}~{space_row['high']:,}원). "
-           f"형태소 단위 {morph_row['cost_1000']:,}원은 "
-           f"{reason_text(check)}이라 '{check['result']}'입니다. "
-           "딥러닝·LLM은 이 줄을 넘어야 씁니다(7장).")
+verdict, revisit = verdict_parts(check, space_row, morph_row)
 print(verdict)
-# 아슬아슬 문턱(결정 131, 6장부터): 폭의 10%와 한 건 값의 2배 중 큰 값
+# 아슬아슬 문턱(6장부터): 폭의 10%와 한 건 값의 2배 중 큰 값
 step = one_sample_step(y_test, worst=max(REVIEW_COST,
                                          MISSED_COMPLAINT))
 width = space_row["high"] - space_row["low"]
@@ -34,7 +47,7 @@ same = is_close(check, space_row, step=step) == old_rule
 print(f"아슬아슬 문턱 {close_limit(width, step=step):,.0f}원(폭의 10% "
       f"{0.1 * width:,.0f}원, 한 건 값의 2배 {2 * step:,.0f}원 중 큰 "
       f"값) · 5장까지 규칙과 결과 같음: {same}")
-# 보조(결정 120): 아슬아슬할 때만 짝지은 부트스트랩 구간
+# 보조: 아슬아슬할 때만 짝지은 부트스트랩 구간
 if is_close(check, space_row, step=step):
     costs = [row_costs(y_test, preds[n], REVIEW_COST, MISSED_COMPLAINT)
              for n in ("형태소 단위", "띄어쓰기 단위")]
@@ -52,7 +65,7 @@ record_verdict(
     task="상품 리뷰에서 불만 리뷰 고르기",
     data=f"bab2min 네이버 쇼핑 리뷰, 중복 정리 {len(clean):,}건, "
          "60/20/20 층화",
-    checks=[check], stage="중간",
+    checks=[check], stage="중간", revisit=revisit,
     assumptions={"3부 기준선": base_row["name"],
                  "불만": "별점 1~2점(4~5점은 불만 아님, 3점 0건)",
                  "잘못 올린 리뷰": REVIEW_COST,

@@ -116,7 +116,7 @@ REVIEW_COST = 1_000
 # 불만 리뷰를 놓쳐 대응하지 못한 한 건의 손해
 MISSED_COMPLAINT = 5_000
 
-# 6장 0번 기준선 단어 목록(책이 고름, 결정 137)
+# 6장 0번 기준선 단어 목록(책이 고름)
 # 학습 세트에서 별점 쪽마다 자주 나온 띄어쓰기 단위 상위 300개를 보고
 # 평가·감정을 나타내는 말의 줄기만 쪽마다 20개 골랐다(ㅠ·ㅎ 같은
 # 글자는 넣지 않음). 테스트 세트는 보지 않았다
@@ -146,7 +146,7 @@ PUBLIC_MODEL = ("cringepnh/koelectra-korean-shopping-rating",
 # DISABLE_SAFETENSORS_CONVERSION=1을 켬). 받는 양 small 약 57MB
 BIN_ONLY = {SMALL_MODEL[0], BASE_MODEL[0]}
 
-# 7장 미세 조정 설정(결정 139)
+# 7장 미세 조정 설정
 FT_ROWS = 20_000  # 학습 세트에서 층화로 뽑는 리뷰 수
 FT_VALID_ROWS = 5_000  # 에폭·임곗값을 고를 검증 세트 표본
 FT_EPOCHS = 2
@@ -159,7 +159,7 @@ CONTAM_ROWS = 2_000  # 책이 만든 오염: 학습에 섞을 테스트 리뷰 �
 # 미세 조정한 모델에 넣어 볼 책이 만든 예문(6장 순서 예문 두 개)
 PROBE_TEXTS = ("가격은 별로인데 맛은 좋아요", "맛은 별로인데 가격은 좋아요")
 
-# 7장 LLM 리뷰 분류(결정 141·143)
+# 7장 LLM 리뷰 분류
 LLM_VALID_ROWS = 200  # zero/few-shot을 고를 검증 표본
 LLM_TEST_ROWS = 1_000  # 테스트 층화 표본
 LLM_RUNS = 3  # 같은 표본을 묻는 횟수

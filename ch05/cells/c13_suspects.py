@@ -16,7 +16,7 @@ for i in gallery:
            + suspects.set_index("id").loc[i, "모두 낸 답"])
     titles.append(f"라벨 {CLASSES[y[i]]}\n{why}")
 wafer_grid(maps[gallery], titles, columns=3)
-# 참고(결정 130): 의심 표본을 빼고 다시 채점. 판정은 원래 라벨로
+# 참고: 의심 표본을 빼고 다시 채점. 판정은 원래 라벨로
 keep = ~np.isin(test_200, suspects["id"])
 print(f"의심 표본 {int((~keep).sum())}장을 빼면 결함 8종 평균 재현율:")
 for name, pred in preds.items():

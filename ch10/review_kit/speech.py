@@ -278,7 +278,7 @@ def part_cers(table, parts):
 def bootstrap_cer(table_a, table_b, n=5000, seed=42):
     """같은 발화의 두 결과로 잰 CER 차이(a-b, %p)의 95% 구간
 
-    발화를 n번 다시 뽑는다(짝지은 부트스트랩, 결정 145)
+    발화를 n번 다시 뽑는다(짝지은 부트스트랩)
     """
     ids = table_a.index
     a = table_a["edits"].to_numpy(dtype=float)
@@ -300,7 +300,7 @@ def boot_cer_text(boot):
 
 
 def judge_cer(row, base, boot):
-    """CER 판정: 조각 범위 겹침(결정 118) + 부트스트랩(결정 145)
+    """CER 판정: 조각 범위 겹침 + 부트스트랩
 
     CER은 낮을수록 좋다. 구간이 0을 품으면 '흔들림 안'
     """

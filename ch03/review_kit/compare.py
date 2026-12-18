@@ -1,6 +1,6 @@
 """3장 1부 비교표·판정 기록
 
-판정 규칙(결정 118): 무거운 방법(딥러닝·LLM)의 1,000건당 가정 비용이
+판정 규칙: 무거운 방법(딥러닝·LLM)의 1,000건당 가정 비용이
 전통 ML 대표와 흔들림 안에서 다르면 '흔들림 안'(필요 없음), 범위를
 넘어 낮으면 '범위를 넘어 낮음'(필요), 넘어 높으면 '범위를 넘어 높음'.
 - 전체 테스트로 잰 방법: 두 반복 범위가 겹치는가(against)
@@ -243,12 +243,28 @@ def package_versions(names=("scikit-learn", "torch", "google-genai",
     return found
 
 
+VERDICT_HEADS = ("본 차이", "고른 방법", "다시 볼 조건")
+
+
+def verdict_lines(seen, pick, revisit):
+    """장 끝 판정 세 마디를 한 줄씩: 본 차이 / 고른 방법 / 다시 볼 조건
+
+    결과 말(규칙 표기)은 근거로 괄호에만 두고, 사람이 읽을 문장은
+    무엇을 보고 무엇을 골랐는지, 언제 다시 볼지로 쓴다
+    """
+    return "\n".join(f"{head}: {text}" for head, text
+                     in zip(VERDICT_HEADS, (seen, pick, revisit)))
+
+
 def record_verdict(part, chapter, table, verdict, interview, models,
-                   task="", data="", checks=None, path=None):
+                   task="", data="", checks=None, path=None,
+                   revisit=None, caveat=None):
     """판정 기록(saved/verdicts.jsonl)에 이 장의 줄을 쓴다
 
     같은 부·장의 줄이 이미 있으면 바꿔 쓴다(다시 실행해도 한 줄).
     checks는 verdict_checks 결과(방법마다 규칙·판정·보조 근거).
+    revisit(다시 볼 조건 한 줄)·caveat(규칙 표기를 그대로 읽으면
+    안 되는 이유 한 줄, 없으면 None)은 줄 때만 기록한다.
     4~11장이 같은 형식으로 한 줄씩 더하고 12장이 읽는다
     """
     path = path or config.SAVED_DIR / VERDICT_FILE
@@ -260,6 +276,9 @@ def record_verdict(part, chapter, table, verdict, interview, models,
         "date": datetime.date.today().isoformat(),
         "models": models, "versions": package_versions(), "data": data,
     }
+    if revisit is not None:  # 판정 세 마디의 셋째 줄과 주의 한 줄
+        record["revisit"] = revisit
+        record["caveat"] = caveat
     lines = []
     if path.exists():
         for line in path.read_text(encoding="utf-8").splitlines():

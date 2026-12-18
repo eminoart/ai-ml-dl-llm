@@ -1,6 +1,6 @@
 """11장 사내 문서 검색: 문서·문단·질문 읽기, 근거 재현율, 답 채점, 비용
 
-앞쪽은 채점과 비용 식(방법을 돌리기 전에 정함, 결정 172·E10), 뒤쪽은
+앞쪽은 채점과 비용 식(방법을 돌리기 전에 정함, E10), 뒤쪽은
 검색 방법(BM25·벡터·그래프)과 제미나이 답 만들기다. 문서는 책이 만든
 가상 회사 '솔바람가전'의 것이다.
 """
@@ -274,7 +274,7 @@ def score_answer(question, answer):
 # --- 비용 ---------------------------------------------------------------
 
 def question_cost(score, api_won=0.0, prices=None):
-    """질문 한 건의 가정 비용(원, 결정 172·E41)
+    """질문 한 건의 가정 비용(원, E41)
 
     모름 → 사람이 찾음 FIND_COST. 답함 → 확인 CHECK_COST,
     틀렸으면 BAD_ANSWER_COST를 더한다. API 요금(원)은 그대로 더한다.
@@ -327,7 +327,7 @@ def bootstrap_paired(cost_a, cost_b, strata, n=None, seed=None):
     """같은 질문 세트의 질문별 비용 두 벌로 잰 1,000문항당 차이(a-b)
 
     질문 유형(strata)마다 그 유형의 질문 수만큼 다시 뽑는다(층을 나눈
-    짝지은 부트스트랩, 결정 145·E11). 95% 구간과 a가 더 싼 비율
+    짝지은 부트스트랩, E11). 95% 구간과 a가 더 싼 비율
     """
     n = n or config.BOOT_ROUNDS
     seed = config.SEED if seed is None else seed
@@ -978,7 +978,7 @@ def pick_graph_run(questions, runs=None):
 
 
 def judge_rag(row, base, boot):
-    """판정(결정 118·145): 답 3회 범위가 겹치면 흔들림 안, 겹치지 않아도
+    """판정: 답 3회 범위가 겹치면 흔들림 안, 겹치지 않아도
     짝지은 층별 부트스트랩 95% 구간이 0을 품으면 흔들림 안"""
     check = {"method": row["name"], "kind": row["kind"],
              "short": row.get("short", row["name"]),

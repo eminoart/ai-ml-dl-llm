@@ -15,5 +15,7 @@ show(table[["의뢰(장)", "주 지표(단위)", "기준 방법", "데이터"]])
 show(table[["의뢰(장)", "딥러닝", "LLM", "사람 대비", "고른 방법",
             "상태", "출처"]])
 show(table[["의뢰(장)", "근거 숫자"]])
+for task, again in zip(table["의뢰(장)"], table["다시 볼 조건"]):
+    print(f"{task} 다시 볼 조건: {again}")  # 길어서 표 대신 줄로
 print(table.attrs["small"])
 print(sm.COLUMN_NOTE)

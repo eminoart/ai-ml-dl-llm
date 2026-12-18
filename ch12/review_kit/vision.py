@@ -448,7 +448,7 @@ def new_defect_check(curve, llm_values, llm_k, name, n):
     """새 불량 판정 근거: LLM 3회 범위 대 같은 예시 장수 손 특징
 
     llm_k: LLM이 본 그 패턴 예시 장수(zero 0장, few 1장). 손 특징은
-    예시 고르기 seed마다의 가운데 값을 같은 표본 값으로 쓴다(결정 118)
+    예시 고르기 seed마다의 가운데 값을 같은 표본 값으로 쓴다
     """
     from .compare import judge
 

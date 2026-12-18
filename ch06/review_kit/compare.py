@@ -1,6 +1,6 @@
 """3장 1부 비교표·판정 기록
 
-판정 규칙(결정 118): 무거운 방법(딥러닝·LLM)의 1,000건당 가정 비용이
+판정 규칙: 무거운 방법(딥러닝·LLM)의 1,000건당 가정 비용이
 전통 ML 대표와 흔들림 안에서 다르면 '흔들림 안'(필요 없음), 범위를
 넘어 낮으면 '범위를 넘어 낮음'(필요), 넘어 높으면 '범위를 넘어 높음'.
 - 전체 테스트로 잰 방법: 두 반복 범위가 겹치는가(against)
@@ -11,7 +11,7 @@
 범위 규칙은 같고 '범위를 넘어 높음'이 '필요' 쪽이 된다(is_win)
 6장부터(3부): 주 지표는 다시 1,000건당 가정 비용. 판정은 형태소 단위가
 띄어쓰기 단위를 이기는가(judge 그대로), 아슬아슬 문턱에 표본 한 건 값을
-더할 수 있다(close_limit, 결정 131). 3~5장 호출은 그대로 같은 결과
+더할 수 있다(close_limit). 3~5장 호출은 그대로 같은 결과
 """
 import datetime
 import json
@@ -113,7 +113,7 @@ def is_win(check):
 def close_limit(width, share=0.1, step=None):
     """아슬아슬 문턱: 범위 폭 × share, step을 주면 2 × step과 큰 쪽
 
-    6장부터(결정 131): step은 표본 한 건이 지표를 움직이는 값
+    6장부터: step은 표본 한 건이 지표를 움직이는 값
     (one_sample_step). 같은 표본 비교는 두 방법의 예측이 한 건씩만
     갈려도 차이가 그만큼 움직여 2배로 둔다. step=None이면 5장까지와 같다
     """
@@ -124,7 +124,7 @@ def close_limit(width, share=0.1, step=None):
 def is_close(check, base, share=0.1, step=None):
     """아슬아슬한가: 겹친 폭(또는 간격)이 문턱(close_limit) 안쪽
 
-    결정 120: 이때만 짝지은 부트스트랩 구간을 보조로 덧붙인다.
+    이때만 짝지은 부트스트랩 구간을 보조로 덧붙인다.
     5장부터: 같은 표본 비교(LLM)는 같은 표본 전통 ML 값과 그 방법 반복
     범위의 가까운 끝 사이가 그 범위 폭의 share 안쪽이면 아슬아슬.
     6장부터: step을 주면 문턱이 max(폭 × share, 2 × step)
@@ -139,7 +139,7 @@ def is_close(check, base, share=0.1, step=None):
 
 
 def one_sample_step(y, unit="원", worst=None):
-    """표본 한 건이 지표를 움직이는 값(결정 131)
+    """표본 한 건이 지표를 움직이는 값
 
     unit이 '원'이면 한 건의 가장 큰 가정 비용(worst) × 1,000 / 표본 수
     (1,000건당 값이 한 건 때문에 움직이는 최댓값), 그 밖(재현율)이면
@@ -171,7 +171,7 @@ def bootstrap_recall(y, pred_a, pred_b, n=2000, seed=42, classes=9):
     """같은 테스트 맵의 예측 두 벌로 잰 결함 8종 평균 재현율 차이(a-b)
 
     맵을 n번 다시 뽑아(짝지은 부트스트랩) 차이의 95% 구간과 a가 더
-    높은 비율. 판정(judge)에는 쓰지 않는 보조 근거(결정 120)
+    높은 비율. 판정(judge)에는 쓰지 않는 보조 근거
     """
     y = np.asarray(y)
     hits = [np.asarray(p) == y for p in (pred_a, pred_b)]
@@ -367,9 +367,23 @@ def package_versions(names=("scikit-learn", "torch", "google-genai",
     return found
 
 
+VERDICT_HEADS = ("본 차이", "고른 방법", "다시 볼 조건")
+
+
+def verdict_lines(seen, pick, revisit):
+    """장 끝 판정 세 마디를 한 줄씩: 본 차이 / 고른 방법 / 다시 볼 조건
+
+    결과 말(규칙 표기)은 근거로 괄호에만 두고, 사람이 읽을 문장은
+    무엇을 보고 무엇을 골랐는지, 언제 다시 볼지로 쓴다
+    """
+    return "\n".join(f"{head}: {text}" for head, text
+                     in zip(VERDICT_HEADS, (seen, pick, revisit)))
+
+
 def record_verdict(part, chapter, table, verdict, interview, models,
                    task="", data="", checks=None, path=None, stage=None,
-                   assumptions=None, packages=None, scenarios=None):
+                   assumptions=None, packages=None, scenarios=None,
+                   revisit=None, caveat=None):
     """판정 기록(saved/verdicts.jsonl)에 이 장의 줄을 쓴다
 
     같은 부·장의 줄이 이미 있으면 바꿔 쓴다(다시 실행해도 한 줄).
@@ -378,6 +392,8 @@ def record_verdict(part, chapter, table, verdict, interview, models,
     남길 패키지 이름)를 줄 수 있다. 주지 않으면 3장과 같은 칸만 쓴다.
     5장부터 scenarios(상황 갈래마다 {scenario, verdict, checks})를
     줄 수 있다(2부 최종 판정의 '8종 분류'·'새 불량' 두 갈래).
+    revisit(다시 볼 조건 한 줄)·caveat(규칙 표기를 그대로 읽으면
+    안 되는 이유 한 줄, 없으면 None)은 줄 때만 기록한다.
     4~11장이 같은 형식으로 한 줄씩 더하고 12장이 읽는다
     """
     path = path or config.SAVED_DIR / VERDICT_FILE
@@ -397,6 +413,9 @@ def record_verdict(part, chapter, table, verdict, interview, models,
         record["assumptions"] = assumptions
     if scenarios is not None:
         record["scenarios"] = scenarios
+    if revisit is not None:  # 판정 세 마디의 셋째 줄과 주의 한 줄
+        record["revisit"] = revisit
+        record["caveat"] = caveat
     lines = []
     if path.exists():
         for line in path.read_text(encoding="utf-8").splitlines():
