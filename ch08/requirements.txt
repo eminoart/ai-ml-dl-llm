@@ -1,0 +1,37 @@
+# 코랩에 없는 것만 고정 설치한다(준비 셀의 %pip install과 같음)
+koreanize-matplotlib==0.1.1
+# 8장은 형태소 분석기를 쓰지 않는다(6·7장에서만 설치)
+
+# 아래는 코랩 기본 설치본을 그대로 쓴다(설치하지 않음)
+# 책 기준 버전: googlecolab/backend-info 2026-12-09, 작가 코랩 실행으로 확정 예정
+# python 3.13.18
+# numpy==2.4.6
+# pandas==2.2.3
+# matplotlib==3.10.0
+# scikit-learn==1.6.1
+# torch==2.14.1 (코랩 GPU판 +cu130, CPU판 +cpu)
+# torchvision==0.29.1 (코랩 GPU판 +cu130, CPU판 +cpu)
+# google-genai==2.34.0
+# scipy==1.16.3
+# shap==0.54.1
+# setuptools==80.10.2 (koreanize-matplotlib가 distutils를 쓴다)
+# transformers==5.24.1, tokenizers==0.23.3, huggingface_hub==1.33.0,
+# safetensors==0.8.0 (7장)
+# librosa==0.11.0, soundfile==0.14.0, soxr==1.2.0, numba==0.64.0,
+# llvmlite==0.46.0, audioread==3.1.0 (8장, 코랩 기본)
+
+# 1장: 새 패키지 없음(데이터는 UCI 주소에서 코드로 받는다)
+# 2장: 새 패키지 없음(scikit-learn 모델·지표만 쓴다)
+# 3장: 새로 설치하는 패키지 없음. torch·shap·google-genai는 코랩 기본을 쓴다
+# 4장: 새로 설치하는 패키지 없음. torchvision(ResNet-18 사전학습 가중치)·
+#      scipy(덩어리 찾기)는 코랩 기본을 쓴다. 데이터는 원 배포처 zip을 코드로 받는다
+# 5장: 새로 설치하는 패키지 없음. google-genai(그림 + JSON 스키마)·Pillow(PNG)는
+#      코랩 기본을 쓴다. 맵은 4장 캐시를 읽고, LLM 답은 saved/llm/ 저장 응답
+# 6장: kiwipiepy 0.25.1·kiwipiepy_model 0.25.0(위). 함께 깔리는 tqdm은
+#      코랩 기본판을 그대로 쓴다. 리뷰는 bab2min/corpus 커밋 주소에서 받는다
+# 7장: 새로 설치하는 패키지 없음. transformers·tokenizers·huggingface_hub·
+#      safetensors는 코랩 기본을 쓴다(accelerate·datasets는 쓰지 않음).
+#      6장 모델을 다시 배우려고 kiwipiepy를 6장과 같은 판으로 설치한다
+# 8장: 새로 설치하는 패키지 없음. 소리 읽기·멜·MFCC는 librosa(코랩 기본),
+#      사전학습 음성 모델 wav2vec2-base는 transformers(코랩 기본).
+#      torchaudio는 쓰지 않는다. 녹음은 배포처 tar.gz를 코드로 받는다

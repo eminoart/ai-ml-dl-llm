@@ -1,0 +1,15 @@
+{
+  "status": "ok",
+  "prompt": "머신러닝을 한 문장으로 설명해 주세요.",
+  "model": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite",
+  "date": "2026-12-09",
+  "tier": "paid",
+  "text": "머신러닝은 **\"컴퓨터가 명시적으로 코딩되지 않고, 데이터로부터 스스로 학습하여 패턴을 찾아내고 예측하는 기술\"**입니다.",
+  "usage": {
+    "input_tokens": 14,
+    "output_tokens": 36,
+    "thoughts_tokens": null,
+    "total_tokens": 50
+  }
+}

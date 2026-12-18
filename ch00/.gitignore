@@ -1,0 +1,4 @@
+_local_drive/
+_figs/
+__pycache__/
+.env

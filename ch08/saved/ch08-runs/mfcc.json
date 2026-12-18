@@ -1,0 +1,10 @@
+{
+ "name": "MFCC + 로지스틱 회귀",
+ "settings": {
+  "model": "로지스틱 회귀",
+  "mfcc_seconds": 8.7,
+  "device": "CPU"
+ },
+ "fit_seconds": 2.9,
+ "one_seconds": 0.0021
+}

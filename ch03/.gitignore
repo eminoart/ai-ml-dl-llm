@@ -1,0 +1,7 @@
+_local_drive/
+_figs/
+__pycache__/
+.env
+# 내려받은 데이터는 저장소에 넣지 않는다
+/data/
+/*.csv

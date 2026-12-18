@@ -1,0 +1,11 @@
+{
+ "name": "wav2vec2-base 임베딩 + 로지스틱",
+ "settings": {
+  "model": "facebook/wav2vec2-base/0b5b8e868dd84f03fd87d01f9c4ff0f080fecfe8",
+  "embed_seconds": 171.6,
+  "params": 94371712,
+  "device": "CPU"
+ },
+ "fit_seconds": 179.1,
+ "one_seconds": 0.0656
+}

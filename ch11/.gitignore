@@ -1,0 +1,31 @@
+_local_drive/
+_figs/
+__pycache__/
+.env
+# 내려받은 데이터는 저장소에 넣지 않는다
+# 11장 data/는 책이 만든 문서·질문이라 저장소에 넣는다
+/*.csv
+# 4장: 웨이퍼 맵 zip·pkl·캐시(.npz)·특징 벡터는 넣지 않는다
+*.zip
+*.part
+*.pkl
+*.npz
+*.npy
+/MIR-WM811K/
+# 6장: 받은 리뷰 파일·형태소 분석 캐시는 넣지 않는다
+naver_shopping*
+*.txt.gz
+# 7장: 모델 가중치(Hugging Face 캐시·직접 저장한 것)는 넣지 않는다
+*.safetensors
+*.bin
+*.pt
+/hf_cache/
+# 8장: 받은 녹음 압축 파일·녹음 파일은 넣지 않는다(saved/에는 id·확률만)
+*.tar.gz
+*.wav
+# 9장: 받은 공개 음성(Parquet)·작가 녹음 원본은 넣지 않는다
+*.parquet
+/recordings/
+# 10장: 만든 합성 영상(같은 코드로 다시 만들어진다)
+/videos/
+*.mp4

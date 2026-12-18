@@ -1,0 +1,42 @@
+"""책 전체에서 함께 쓰는 설정"""
+from pathlib import Path
+
+KIT_VERSION = "0.1.0"
+
+# 모델 이름은 여기 한 곳에만 둔다
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+# 보안 비밀·환경 변수 이름
+KEY_NAME = "GEMINI_API_KEY"
+# 예전 예제가 쓰던 이름. 이 이름은 읽지 않고 바꾸라고만 알린다
+OLD_KEY_NAME = "GOOGLE_API_KEY"
+
+# Gemini 응답을 기다리는 최대 시간(밀리초)
+TIMEOUT_MS = 60_000
+
+# 키 등급: "paid" 또는 "free". 코드가 알 수 없어 직접 적는다
+# 저장 응답에 기록할 때만 쓴다(None이면 "unknown")
+KEY_TIER = None
+
+# 저장 응답 폴더(장 폴더 안의 saved/)
+SAVED_DIR = Path(__file__).resolve().parent.parent / "saved"
+
+# 드라이브 안에서 결과를 모아 둘 폴더 이름
+DRIVE_FOLDER = "ml-review"
+
+# 책 기준 버전: 코랩 기본 설치본(googlecolab/backend-info, 2026-12-09)
+# 작가의 코랩 실행 결과로 확정 예정
+# koreanize-matplotlib만 코랩에 없어 준비 셀에서 설치한다
+BOOK_VERSIONS = {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0",
+    "scikit-learn": "1.6.1",
+    "torch": "2.14.1",
+    "google-genai": "2.34.0",
+    "koreanize-matplotlib": "0.1.1",
+}
+
+# 부 버전(가운데 숫자)만 달라도 결과가 바뀔 수 있어 경고하는 것
+MINOR_STRICT = {"python", "scikit-learn"}

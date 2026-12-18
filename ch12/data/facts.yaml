@@ -1,0 +1,756 @@
+# 11장 사실 표: 책이 만든 가상 회사 '솔바람가전'의 사실
+# (실제 회사·사람·제품이 아니다. 문서 docs/*.md는 이 표에서 썼다)
+#
+# 사실마다
+#   what  무엇에 대한 사실인가    value  값
+#   find  문단 글에 꼭 있어야 하는 말(모두)
+#   where 그 사실을 담은 문단(엄격 근거)   also  같은 사실을 다시 말한 문단
+#   also_find  also 문단이 다른 말로 썼을 때 그 문단에서 확인할 말
+#   ignore find의 말이 다 있지만 이 사실을 말하지는 않는 문단
+# make_data.py check가 where·also에 find가 있는지, 적지 않은 문단에
+# 같은 말이 있는지 확인한다. 이 표는 검색 방법에 주지 않는다(E42)
+
+사람:
+  - id: kim.rnd.ext
+    what: 김지훈 책임연구원(주방가전개발팀) 내선
+    value: "4127"
+    find: ["4127"]
+    where: org-rnd#3
+    also: [org-contacts#4]
+  - id: kim.sales.ext
+    what: 김지훈 과장(온라인영업팀) 내선
+    value: "2315"
+    find: ["2315"]
+    where: org-sales#3
+    also: [org-contacts#2, org-contacts#4]
+  - id: kim.sales.team
+    what: 김지훈 과장의 소속
+    value: 온라인영업팀
+    find: ["김지훈 과장", "온라인영업팀"]
+    where: org-sales#3
+    also: [org-contacts#2, org-contacts#4]
+  - id: kim.sales.role
+    what: 직영몰 반품 신청 화면 담당
+    value: 온라인영업팀 김지훈 과장
+    find: ["반품 신청", "화면", "김지훈"]
+    where: org-contacts#2
+    also: [org-sales#3, meet-2026-04-08#5]
+  - id: rank.map
+    what: 연구직 직급을 일반직에 맞추는 기준
+    value: 책임연구원 = 차장, 선임연구원 = 과장
+    find: ["책임연구원은 차장"]
+    where: org-chart#3
+
+부서:
+  - id: org.staff
+    what: 직원 수
+    value: 약 420명
+    find: ["420명"]
+    where: org-chart#1
+  - id: org.centers
+    what: 직영 서비스센터 수
+    value: 12곳
+    find: ["서비스센터 12곳"]
+    where: org-chart#1
+    also: [org-cs#3, org-cs#6]
+  - id: org.reorg
+    what: 2026년 조직 개편
+    value: 소프트웨어팀 신설, 홍보팀 → 브랜드마케팅팀
+    find: ["2026년 1월 1일 조직 개편"]
+    where: org-chart#4
+    also: [org-rnd#5]
+    also_find: ["소프트웨어팀", "2026년 1월"]
+  - id: sw.in.rnd
+    what: 소프트웨어팀이 속한 본부
+    value: 연구개발본부
+    find: ["연구개발본부 안에 소프트웨어팀"]
+    where: org-chart#4
+    also: [org-rnd#1]
+    also_find: ["연구개발본부", "소프트웨어팀"]
+  - id: rnd.head
+    what: 연구개발본부장
+    value: 정민석 전무
+    find: ["연구개발본부", "정민석"]
+    where: org-chart#2
+    also: [org-rnd#1]
+  - id: sales.head
+    what: 영업마케팅본부장
+    value: 류경민 상무
+    find: ["류경민"]
+    where: org-sales#1
+    also: [org-chart#2]
+  - id: sup.head
+    what: 경영지원본부장
+    value: 백승호 상무
+    find: ["백승호"]
+    where: org-support#1
+    also: [org-chart#2]
+  - id: cs.head
+    what: 고객서비스본부장과 소속 팀
+    value: 한정우 상무(CS기획팀·A/S운영팀·고객상담팀)
+    find: ["한정우", "고객상담팀"]
+    where: org-cs#1
+  - id: cs.floor
+    what: 고객서비스본부 사무실
+    value: 본사 3층
+    find: ["본부 사무실은 본사 3층"]
+    where: org-cs#1
+  - id: sales.floor
+    what: 영업마케팅본부 사무실
+    value: 본사 5층
+    find: ["본사 5층"]
+    where: org-sales#1
+  - id: cs.plan.role
+    what: CS기획팀이 하는 일
+    value: 반품·교환 규정, 고객 불만 분석
+    find: ["CS기획팀은", "불만"]
+    where: org-cs#2
+  - id: cs.as.role
+    what: A/S운영팀이 하는 일
+    value: 서비스센터·출장 수리 기사 관리, A/S 규정, 부품
+    find: ["A/S운영팀은 전국"]
+    where: org-cs#3
+  - id: cs.call.role
+    what: 고객상담팀이 하는 일
+    value: 전화·채팅·게시판 고객 문의
+    find: ["고객상담팀은 전화"]
+    where: org-cs#4
+  - id: cs.as.lead
+    what: A/S운영팀장
+    value: 문태호 부장
+    find: ["팀장은 문태호 부장"]
+    where: org-cs#3
+  - id: cs.call.lead
+    what: 고객상담팀장
+    value: 배유나 차장
+    find: ["팀장은 배유나 차장"]
+    where: org-cs#4
+  - id: cs.saturday
+    what: 고객상담팀 토요일 상담 시간
+    value: 오전 9시~오후 1시
+    find: ["토요일 오전 9시부터 오후 1시"]
+    where: org-cs#4
+  - id: rnd.air.lead
+    what: 공기질개발팀장
+    value: 서하준 부장
+    find: ["팀장은 서하준"]
+    where: org-rnd#2
+  - id: air.room
+    what: 공기질개발팀 무향실 위치
+    value: 연구동 1층
+    find: ["무향실을 연구동 1층"]
+    where: org-rnd#2
+  - id: rnd.kitchen.lead
+    what: 주방가전개발팀장
+    value: 최윤아 부장
+    find: ["팀장은 최윤아"]
+    where: org-rnd#3
+  - id: rnd.clean.lead
+    what: 청소가전개발팀장
+    value: 강도윤 부장
+    find: ["청소가전개발팀", "강도윤"]
+    where: org-rnd#4
+    also: [proj-robo2#1]
+    ignore: [meet-2026-05-27#1]
+  - id: rnd.sw.lead
+    what: 소프트웨어팀장
+    value: 윤채원 차장
+    find: ["소프트웨어팀", "윤채원"]
+    where: org-rnd#5
+    also: [org-contacts#2, proj-app#1]
+  - id: brand.oldname
+    what: 브랜드마케팅팀의 예전 이름
+    value: 홍보팀
+    find: ["홍보팀"]
+    where: org-sales#4
+    also: [org-chart#4]
+  - id: tr.owner
+    what: 국내 출장 여비 규정 관리 부서
+    value: 인사총무팀
+    find: ["관리 부서는 경영지원본부 인사총무팀"]
+    where: rule-travel#4
+    also: [org-support#3]
+    also_find: ["인사총무팀은", "출장 여비 기준"]
+  - id: sup.hr.lead
+    what: 인사총무팀장
+    value: 신동혁 차장
+    find: ["신동혁"]
+    where: org-support#3
+    also: [org-contacts#3]
+  - id: sec.lead
+    what: 정보보안팀장
+    value: 표지원 과장
+    find: ["정보보안팀", "표지원"]
+    where: org-support#4
+    also: [org-contacts#3]
+    ignore: [meet-2026-10-14#1]
+
+제품:
+  - id: ap710.price
+    what: SB-AP710 출고가
+    value: 549,000원
+    find: ["549,000원"]
+    where: spec-ap710#1
+  - id: ap710.area
+    what: SB-AP710 권장 사용 면적
+    value: 66㎡
+    find: ["66㎡"]
+    where: spec-ap710#2
+  - id: ap710.noise
+    what: SB-AP710 가장 약한 바람 소음
+    value: 22dB
+    find: ["22dB"]
+    where: spec-ap710#2
+  - id: ap720.price
+    what: SB-AP720 출고가
+    value: 699,000원
+    find: ["699,000원"]
+    where: spec-ap720#1
+  - id: ap720.app
+    what: SB-AP720 앱 연동을 한 프로젝트
+    value: SB홈 앱 연동 프로젝트
+    find: ["SB-AP720", "SB홈 앱 연동 프로젝트"]
+    where: spec-ap720#1
+  - id: ap720.area
+    what: SB-AP720 권장 사용 면적
+    value: 83㎡
+    find: ["83㎡"]
+    where: spec-ap720#2
+  - id: dh220.team
+    what: SB-DH220 개발 부서
+    value: 공기질개발팀
+    find: ["SB-DH220", "개발 부서는 공기질개발팀"]
+    where: spec-dh220#1
+  - id: dh220.next
+    what: SB-DH220 후속 모델을 만드는 프로젝트
+    value: 제습기 저소음화 프로젝트
+    find: ["저소음화 프로젝트"]
+    where: spec-dh220#1
+  - id: dh220.tank
+    what: SB-DH220 물통 용량
+    value: 4.5L
+    find: ["4.5L"]
+    where: spec-dh220#2
+  - id: dh220.noise
+    what: SB-DH220 소음(일반·저소음 모드)
+    value: 38dB·33dB
+    find: ["38dB", "33dB"]
+    where: spec-dh220#3
+    also: [proj-quiet#2]
+  - id: dh220.complaint
+    what: SB-DH220에 대한 가장 많은 고객 의견
+    value: 컴프레서가 켜지고 꺼질 때 나는 소리
+    find: ["고객 의견 가운데 가장 많은 것"]
+    where: spec-dh220#3
+  - id: dh220.weight
+    what: SB-DH220 무게
+    value: 14kg
+    find: ["14kg"]
+    where: spec-dh220#4
+  - id: dh220.float
+    what: 부품 SBP-220F
+    value: SB-DH220 물통 뜨개 센서
+    find: ["SBP-220F"]
+    where: spec-dh220#4
+  - id: dh220.app
+    what: 펌웨어 업데이트로 앱 연동을 연 제품
+    value: SB-DH220
+    find: ["DH220", "펌웨어 업데이트"]
+    where: proj-app#2
+    also: [spec-dh220#1, spec-dh220#5]
+  - id: cf300.team
+    what: SB-CF300 개발 부서
+    value: 공기질개발팀
+    find: ["SB-CF300", "공기질개발팀이 개발"]
+    where: spec-cf300#1
+  - id: cf300.noise
+    what: SB-CF300 가장 약한 바람 소음
+    value: 21dB
+    find: ["21dB"]
+    where: spec-cf300#3
+    also: [proj-sandeul#2]
+  - id: cf300.core
+    what: SB-CF300 모터는 A/S 핵심 부품
+    value: BLDC 모터 = 핵심 부품
+    find: ["BLDC 모터는 핵심 부품"]
+    where: spec-cf300#4
+  - id: rc900.proj
+    what: SB-RC900을 개발하는 프로젝트
+    value: 로봇청소기 2세대 프로젝트
+    find: ["SB-RC900", "로봇청소기 2세대 프로젝트"]
+    where: spec-rc900#1
+  - id: rc900.secret
+    what: SB-RC900 출시 예정
+    value: 2027년 1월
+    find: ["출시 예정은 2027년 1월"]
+    where: spec-rc900#1
+  - id: rc900.lidar
+    what: SB-RC900 라이다 센서 공급사
+    value: 다솜광학
+    find: ["라이다 센서는 다솜광학"]
+    where: spec-rc900#2
+    also: [meet-2026-05-27#4]
+    also_find: ["다솜광학으로"]
+  - id: rc900.runtime
+    what: SB-RC900 최대 청소 시간
+    value: 150분
+    find: ["150분"]
+    where: spec-rc900#3
+  - id: rc900.battcode
+    what: 부품 SBB-900
+    value: SB-RC900 배터리
+    find: ["SBB-900"]
+    where: spec-rc900#3
+  - id: vc510.team
+    what: SB-VC510 개발 부서
+    value: 청소가전개발팀
+    find: ["SB-VC510", "개발 부서는 연구개발본부 청소가전개발팀"]
+    where: spec-vc510#1
+  - id: vc510.runtime
+    what: SB-VC510 사용 시간(일반 모드)
+    value: 최대 60분
+    find: ["최대 60분", "충전"]
+    where: spec-vc510#2
+  - id: vc510.battery
+    what: SB-VC510 배터리는 소모품(A/S 배터리 기준)
+    value: 교체형, 소모품
+    find: ["교체형", "소모품"]
+    where: spec-vc510#3
+  - id: vc510.weight
+    what: SB-VC510 본체 무게
+    value: 1.4kg
+    find: ["1.4kg"]
+    where: spec-vc510#3
+  - id: rk600.pressure
+    what: SB-RK600 최대 압력
+    value: 1.9기압
+    find: ["1.9기압"]
+    where: spec-rk600#2
+    also: [proj-rice#2]
+  - id: rk600.power
+    what: SB-RK600 취사 소비전력
+    value: 1,150W
+    find: ["1,150W"]
+    where: spec-rk600#2
+  - id: dw800.price
+    what: SB-DW800 출고가
+    value: 1,190,000원
+    find: ["1,190,000원"]
+    where: spec-dw800#1
+  - id: dw800.large
+    what: SB-DW800은 반품 규정의 대형 제품
+    value: 대형 제품
+    find: ["SB-DW800", "대형 제품"]
+    where: spec-dw800#1
+  - id: dw800.water
+    what: SB-DW800 표준 코스 물 사용량
+    value: 9.5L
+    find: ["9.5L"]
+    where: spec-dw800#2
+  - id: dw800.weight
+    what: SB-DW800 무게
+    value: 41kg
+    find: ["41kg"]
+    where: spec-dw800#4
+  - id: wp450.price
+    what: SB-WP450 출고가
+    value: 599,000원
+    find: ["599,000원"]
+    where: spec-wp450#1
+    also: [meet-2026-08-19#5]
+  - id: wp450.unreleased
+    what: SB-WP450 출시 목표
+    value: 2026년 12월
+    find: ["2026년 12월 출시를 목표"]
+    where: spec-wp450#1
+  - id: wp450.filtermeet
+    what: SB-WP450 필터 공급사 선정 기록
+    value: 8월 정수기 프로젝트 점검 회의록
+    find: ["8월 정수기 프로젝트 점검 회의록"]
+    where: spec-wp450#2
+  - id: af150.team
+    what: SB-AF150 개발 부서
+    value: 주방가전개발팀
+    find: ["SB-AF150", "개발 부서는 주방가전개발팀"]
+    where: spec-af150#1
+  - id: af150.power
+    what: SB-AF150 소비전력
+    value: 1,700W
+    find: ["1,700W"]
+    where: spec-af150#3
+
+규정:
+  - id: as25.scope
+    what: A/S 2025년판을 쓰는 수리 건
+    value: 2026년 6월 30일까지 접수된 건
+    find: ["6월 30일까지 접수"]
+    where: rule-as-2025#1
+  - id: as25.visitfee
+    what: A/S 2025년판 출장비
+    value: 25,000원
+    find: ["출장비", "25,000원"]
+    where: rule-as-2025#3
+    also: [meet-2026-02-11#3]
+  - id: as26.start
+    what: A/S 2026년 개정판 시행일
+    value: 2026년 7월 1일
+    find: ["2026년 7월 1일부터 시행"]
+    where: rule-as-2026#1
+    also: [meet-2026-02-11#4]
+  - id: as26.owner
+    what: A/S 2026년판 관리 부서
+    value: 고객서비스본부 A/S운영팀
+    find: ["관리 부서는 고객서비스본부 A/S운영팀이며"]
+    where: rule-as-2026#1
+    also: [org-cs#3]
+    also_find: ["A/S운영팀은", "A/S 운영 규정"]
+  - id: as26.warranty
+    what: A/S 2026년판 제품 무상 수리 기간
+    value: 2년
+    find: ["2년", "무상"]
+    where: rule-as-2026#2
+    also: [meet-2026-02-11#3, meet-2026-02-11#4, rule-as-2026#6]
+  - id: as26.core
+    what: A/S 2026년판 핵심 부품 무상 기간
+    value: 5년
+    find: ["5년", "핵심"]
+    where: rule-as-2026#2
+    also: [meet-2026-02-11#3, meet-2026-02-11#4]
+  - id: as26.battery
+    what: A/S 2026년판 청소기 배터리 무상 교체 기간
+    value: 1년
+    find: ["배터리는 소모품으로 보아 1년만"]
+    where: rule-as-2026#2
+  - id: as26.visitfee
+    what: A/S 2026년판 출장비
+    value: 30,000원
+    find: ["출장비", "30,000원"]
+    where: rule-as-2026#3
+    also: [meet-2026-02-11#3, meet-2026-02-11#4]
+  - id: as26.parts
+    what: A/S 2026년판 부품 보유 기간
+    value: 단종 후 7년
+    find: ["단종 후 7년"]
+    where: rule-as-2026#5
+    also: [meet-2026-02-11#3, meet-2026-02-11#4]
+  - id: ret25.change
+    what: 반품 2025년판 단순 변심 반품 기한
+    value: 7일
+    find: ["반품", "7일 안에"]
+    where: rule-return-2025#2
+  - id: ret26.start
+    what: 반품 2026년 개정판 적용 시점
+    value: 2026년 9월 1일 이후 주문
+    find: ["2026년 9월 1일 이후"]
+    where: rule-return-2026#1
+  - id: ret26.change
+    what: 반품 2026년판 단순 변심 반품 기한
+    value: 14일
+    find: ["반품", "14일"]
+    where: rule-return-2026#2
+    also: [meet-2026-04-08#3, meet-2026-04-08#4]
+  - id: ret26.largefee
+    what: 반품 2026년판 대형 제품 왕복 배송비
+    value: 25,000원
+    find: ["대형", "25,000원"]
+    where: rule-return-2026#2
+    also: [meet-2026-04-08#4]
+  - id: ret26.defect
+    what: 반품 2026년판 초기 불량 교환 기간
+    value: 30일
+    find: ["불량", "30일"]
+    where: rule-return-2026#3
+    also: [meet-2026-04-08#4]
+  - id: tr.daily
+    what: 국내 출장 일비
+    value: 하루 25,000원
+    find: ["하루 25,000원"]
+    where: rule-travel#1
+  - id: tr.meal
+    what: 국내 출장 식비 한도
+    value: 하루 30,000원
+    find: ["식비는 하루 30,000원"]
+    where: rule-travel#1
+  - id: tr.hotel
+    what: 국내 출장 1박 숙박비 상한
+    value: 임원 150,000 · 부장·차장 100,000 · 과장 이하 80,000(서울·광역시 +20,000)
+    find: ["부장과 차장은 100,000원"]
+    where: rule-travel#2
+  - id: tr.approve
+    what: 국내 출장 승인
+    value: 소속 팀장 사전 승인
+    find: ["소속 팀장의 승인"]
+    where: rule-travel#3
+  - id: tr.settle
+    what: 국내 출장 여비 정산 기한
+    value: 돌아온 날부터 7일
+    find: ["정산", "7일 안에"]
+    where: rule-travel#3
+  - id: ov.plan
+    what: 해외 출장 사전 계획서 기한
+    value: 출발 10일 전
+    find: ["출발 10일 전"]
+    where: rule-overseas#1
+  - id: ov.report
+    what: 해외 출장 결과 보고서 기한
+    value: 돌아온 뒤 14일
+    find: ["14일 안에 결과 보고서"]
+    where: rule-overseas#1
+  - id: ov.daily
+    what: 해외 출장 일비
+    value: 미국·유럽 60달러, 아시아 40달러
+    find: ["60달러", "40달러"]
+    where: rule-overseas#2
+  - id: ov.hotel
+    what: 해외 출장 1박 숙박비 상한
+    value: 부장급 이상 250달러, 그 밖 180달러
+    find: ["250달러"]
+    where: rule-overseas#2
+  - id: ov.biz
+    what: 비즈니스석 허용 조건
+    value: 임원, 비행 6시간 이상
+    find: ["6시간 이상"]
+    where: rule-overseas#3
+  - id: ex.receipt
+    what: 경비 영수증 등록 기한
+    value: 쓴 날부터 10일
+    find: ["쓴 날부터 10일"]
+    where: rule-expense#2
+  - id: ex.dinner
+    what: 팀 회식비 한도
+    value: 1인당 50,000원
+    find: ["1인당 50,000원"]
+    where: rule-expense#3
+  - id: ex.ent
+    what: 접대비 사전 승인
+    value: 한 번에 300,000원 넘으면 본부장 사전 승인
+    find: ["300,000원"]
+    where: rule-expense#3
+  - id: appr.levels
+    what: 지출 결재 권한
+    value: 500만 원 이하 팀장, 3,000만 원 이하 본부장, 넘으면 대표이사
+    find: ["500만 원 이하는 팀장"]
+    where: rule-approval#1
+  - id: sec.spec
+    what: 제품 사양서 문서 등급
+    value: 출시 전 대외비, 출시 뒤 사내
+    find: ["출시 뒤에는 사내 등급"]
+    where: rule-security#1
+  - id: sec.review
+    what: 새 AI 서비스 사용 검토 기간
+    value: 보통 10영업일
+    find: ["10영업일"]
+    where: rule-security#2
+  - id: sec.ai
+    what: 새 AI 서비스 사용 신청처
+    value: 정보보안팀
+    find: ["정보보안팀에 사용 신청을 하고"]
+    where: rule-security#2
+  - id: sec.usb
+    what: 이동식 저장 매체 사용 신청처
+    value: 정보보안팀
+    find: ["USB"]
+    where: rule-security#3
+    also: [org-contacts#3]
+  - id: sec.report
+    what: 보안 사고 신고처
+    value: 정보보안팀 신고 창구
+    find: ["신고 창구"]
+    where: rule-security#3
+  - id: sec.pw
+    what: 비밀번호 변경 주기
+    value: 90일
+    find: ["90일"]
+    where: rule-security#3
+  - id: rm.days
+    what: 재택근무 횟수
+    value: 한 주에 2일
+    find: ["한 주에 2일"]
+    where: rule-remote#1
+  - id: rm.approve
+    what: 재택근무 승인
+    value: 팀장 승인
+    find: ["재택근무", "팀장 승인을 받는다"]
+    where: rule-remote#1
+
+프로젝트:
+  - id: sandeul.pm
+    what: 산들 프로젝트 책임자
+    value: 공기질개발팀 박선우 책임연구원
+    find: ["PM", "박선우"]
+    where: proj-sandeul#1
+    also: [org-rnd#2]
+    also_find: ["박선우", "산들", "이끌었"]
+  - id: sandeul.motor
+    what: 산들 모터 공급사
+    value: 한결모터
+    find: ["한결모터"]
+    where: proj-sandeul#3
+    also: [spec-cf300#2]
+  - id: robo.pm
+    what: 로봇청소기 2세대 프로젝트 책임자
+    value: 청소가전개발팀장 강도윤 부장
+    find: ["PM", "강도윤"]
+    where: proj-robo2#1
+  - id: robo.budget
+    what: 로봇청소기 2세대 예산
+    value: 12억 원
+    find: ["12억 원"]
+    where: proj-robo2#1
+  - id: robo.start
+    what: 로봇청소기 2세대 개발 중
+    value: SB-RC900
+    find: ["SB-RC900을 개발하는 프로젝트"]
+    where: proj-robo2#1
+  - id: robo.oldlidar
+    what: 처음 정한 라이다 센서 공급사
+    value: 누리센서
+    find: ["누리센서"]
+    where: proj-robo2#3
+    also: [meet-2026-05-27#2, meet-2026-05-27#4, meet-2026-05-27#6]
+  - id: aqua.pm
+    what: 직수 정수기 프로젝트 책임자
+    value: 주방가전개발팀 김지훈 책임연구원
+    find: ["김지훈 책임연구원", "정수기", "개발"]
+    where: proj-aqua#1
+    also: [org-rnd#3, org-contacts#4]
+  - id: aqua.budget
+    what: 직수 정수기 프로젝트 예산
+    value: 6억 5천만 원
+    find: ["6억 5천만 원"]
+    where: proj-aqua#1
+  - id: aqua.start
+    what: 직수 정수기 개발 중
+    value: SB-WP450
+    find: ["SB-WP450을 개발하는 프로젝트"]
+    where: proj-aqua#1
+  - id: aqua.visit
+    what: 정수기 필터 교체 방문을 하는 기사
+    value: A/S운영팀 소속 기사
+    find: ["필터 교체는 A/S운영팀 소속 기사"]
+    where: proj-aqua#4
+    also: [meet-2026-08-19#4, spec-wp450#5]
+    also_find: ["A/S운영팀", "기사"]
+    ignore: [org-cs#3, org-cs#6, spec-dw800#5]
+  - id: rice.budget
+    what: IH 밥솥 개선 프로젝트 책임자와 예산
+    value: 최윤아 부장, 2억 8천만 원
+    find: ["최윤아", "2억 8천만 원"]
+    where: proj-rice#1
+  - id: quiet.pm
+    what: 제습기 저소음화 프로젝트 책임자
+    value: 공기질개발팀 이도현 선임연구원
+    find: ["PM", "이도현"]
+    where: proj-quiet#1
+    also: [org-rnd#2]
+    also_find: ["이도현", "제습기 소음"]
+  - id: quiet.start
+    what: 제습기 저소음화 개발 중
+    value: SB-DH230
+    find: ["SB-DH230을 만드는 프로젝트"]
+    where: proj-quiet#1
+  - id: quiet.launch
+    what: SB-DH230 출시 목표
+    value: 2027년 5월
+    find: ["2027년 5월"]
+    where: proj-quiet#1
+  - id: app.pm
+    what: SB홈 앱 연동 프로젝트 책임자
+    value: 소프트웨어팀 윤채원 차장
+    find: ["PM", "윤채원"]
+    where: proj-app#1
+  - id: app.release
+    what: SB홈 앱 1차 판 공개일
+    value: 2026년 3월 16일
+    find: ["3월 16일"]
+    where: proj-app#1
+  - id: app.rating
+    what: SB홈 앱 평점
+    value: 4.1점
+    find: ["4.1점"]
+    where: proj-app#3
+  - id: pack.budget
+    what: 친환경 포장재 프로젝트 예산
+    value: 2,800만 원
+    find: ["2,800만 원"]
+    where: proj-pack#1
+  - id: bot.pm
+    what: A/S 상담 챗봇 시범 책임자
+    value: 고객상담팀장 배유나 차장
+    find: ["PM", "배유나"]
+    where: proj-chatbot#1
+  - id: bot.start
+    what: 챗봇 시범 시작일
+    value: 2026년 11월 2일
+    find: ["11월 2일"]
+    where: proj-chatbot#4
+    also: [meet-2026-10-14#1, meet-2026-10-14#5]
+
+회의:
+  - id: as.complaint
+    what: A/S 불만 가운데 가장 많은 것
+    value: 무상 기간 1년이 짧음
+    find: ["A/S 관련 불만"]
+    where: meet-2026-02-11#2
+  - id: ret.minutes
+    what: 반품 규정 개정 회의록 작성자
+    value: 김지훈 과장
+    find: ["회의록 작성은 김지훈 과장"]
+    where: meet-2026-04-08#1
+  - id: ret.meet.date
+    what: 반품 개정 회의에서 정한 시행일
+    value: 2026년 9월 1일 주문분부터
+    find: ["2026년 9월 1일 주문분"]
+    where: meet-2026-04-08#4
+  - id: lidar.meet.chair
+    what: 로봇청소기 일정 점검 회의 주관
+    value: 정민석 전무
+    find: ["주관은 정민석"]
+    where: meet-2026-05-27#1
+  - id: lidar.defect
+    what: 다솜광학 라이다 샘플 불량률
+    value: 0.8%
+    find: ["0.8%"]
+    where: meet-2026-05-27#2
+  - id: lidar.new
+    what: 라이다 공급사 변경 결정
+    value: 누리센서 → 다솜광학
+    find: ["다솜광학으로 바꾼다"]
+    where: meet-2026-05-27#4
+  - id: lidar.delay
+    what: 로봇청소기 출시 연기
+    value: 2027년 1월로
+    find: ["2027년 1월로"]
+    where: meet-2026-05-27#4
+    also: [proj-robo2#3]
+  - id: sandeul.sales
+    what: 산들 첫 4주 판매
+    value: 8,400대
+    find: ["8,400대"]
+    where: meet-2026-06-17#2
+  - id: sandeul.noise.fix
+    what: 산들 4단계 소음 상담
+    value: 37건
+    find: ["37건"]
+    where: meet-2026-06-17#3
+  - id: cf300.fw
+    what: 산들 소음을 고친 펌웨어를 만든 팀
+    value: 소프트웨어팀(펌웨어 1.2)
+    find: ["소프트웨어팀에 요청해"]
+    where: meet-2026-06-17#4
+  - id: aqua.supplier
+    what: 정수기 필터 공급사
+    value: 맑은여울필터
+    find: ["맑은여울필터"]
+    where: meet-2026-08-19#2
+    also: [meet-2026-08-19#5]
+  - id: aqua.filterprice
+    what: 맑은여울필터 필터 단가
+    value: 11,500원
+    find: ["11,500원"]
+    where: meet-2026-08-19#2
+  - id: bot.sec.chair
+    what: 챗봇 보안 검토 회의 주관
+    value: 표지원 과장
+    find: ["주관은 표지원"]
+    where: meet-2026-10-14#1
