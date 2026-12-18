@@ -2,6 +2,8 @@
 
 표·이미지·텍스트·음성·영상을 세 방법으로 풀고 고르는 파이썬 실습
 
+**실습 사이트: https://eminoart.github.io/ai-ml-dl-llm/** — 장마다 '코랩에서 열기' 버튼이 있습니다.
+
 책 「AI에게 맡기고 판단하는 머신러닝, 딥러닝·LLM까지」(이민호·이진범 지음, 퍼플)의 예제 저장소입니다. 장마다 같은 문제를 전통 머신러닝, 딥러닝, LLM 세 방법으로 풀고, 비용과 흔들림 범위로 어느 쪽을 쓸지 판정합니다.
 
 ## 쓰는 법
@@ -22,12 +24,12 @@
 | [3장](ch03/) | 구매 예측에 딥러닝·LLM이 필요한가 | 랜덤 포레스트 · 부스팅 · SHAP · MLP · LLM 분류 | [열기](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch03/ch03.ipynb) |
 | [4장](ch04/) | 불량 웨이퍼를 골라내는 데 딥러닝이 필요한가 | CNN · ResNet-18 전이 학습 · 데이터 증강 | [열기](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch04/ch04.ipynb) |
 | [5장](ch05/) | 새 불량은 LLM에게 그림만 보여 주면 될까 | 멀티모달 LLM · few-shot · 라벨 오류 | [열기](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch05/ch05.ipynb) |
-| [6장](ch06/) | 불만 리뷰를 단어 빈도만으로 골라낼 수 있을까 | 형태소 분석 · TF-IDF · 로지스틱 회귀 · Word2Vec | [열기](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch06/ch06.ipynb) |
-| [7장](ch07/) | 리뷰 수만 건, LLM에게 맡길 만한가 | RNN·LSTM · 어텐션 · 트랜스포머 · KoELECTRA 미세 조정 | [열기](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch07/ch07.ipynb) |
+| [6장](ch06/) | 불만 리뷰를 단어 빈도만으로 골라낼 수 있을까 | 형태소 분석 · TF-IDF · 로지스틱 회귀 · Word2Vec(개념) | [열기](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch06/ch06.ipynb) |
+| [7장](ch07/) | 리뷰 수만 건, LLM에게 맡길 만한가 | RNN·LSTM(개념) · 어텐션 · 트랜스포머 · KoELECTRA 미세 조정 | [열기](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch07/ch07.ipynb) |
 | [8장](ch08/) | '예'와 '아니요'를 알아듣는 데 딥러닝이 필요한가 | MFCC · wav2vec2 임베딩 · 오디오 LLM | [열기](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch08/ch08.ipynb) |
 | [9장](ch09/) | 받아쓰기에 큰 모델이 필요한가, 합성 음성은 들려줘도 될까 | Seq2Seq · Whisper · TTS · CER | [열기](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch09/ch09.ipynb) |
 | [10장](ch10/) | 위험 장면을 찾는 데 영상 LLM이 필요한가 | 프레임 샘플링 · ResNet-18 임베딩 · 영상 LLM | [열기](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch10/ch10.ipynb) |
-| [11장](ch11/) | 사내 문서 질문에 답하려면 지식그래프까지 필요한가 | BM25 · 벡터 검색(e5) · 지식그래프 · GraphRAG | [열기](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch11/ch11.ipynb) |
+| [11장](ch11/) | 사내 문서 질문에 답하려면 지식그래프까지 필요한가 | BM25 · 벡터 검색(e5) · 지식그래프 · GraphRAG(개념) | [열기](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch11/ch11.ipynb) |
 | [12장](ch12/) | "왜 이 모델이죠?"에 무엇으로 답할까 | 부트스트랩 · 판정 지도 · 모델 선택 보고서 | [열기](https://colab.research.google.com/github/eminoart/ai-ml-dl-llm/blob/main/ch12/ch12.ipynb) |
 
 ## 장 폴더 구성
