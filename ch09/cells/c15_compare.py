@@ -28,10 +28,10 @@ def method_row(name, kind, time_text, fee_text):
 
 
 base = method_row(config.STT_BASE, "작은 모델",
-                  f"{cpu_minute[config.STT_BASE]:.1f}초(CPU)", no_fee)
+                  stt_time[config.STT_BASE], no_fee)
 base["verdict"] = "4부 뒤쪽 기준"
 small = method_row(small_name, "작은 모델",
-                   f"{cpu_minute[small_name]:.1f}초(CPU)", no_fee)
+                   stt_time[small_name], no_fee)
 llm_row = method_row(llm_name, "LLM", f"{llm_minute:.1f}초(호출)",
                      f"${fee_minute:.5f} / 약 {won(fee_month):,}원")
 # 같은 457발화를 짝지어 다시 뽑는다(5,000번, seed 42)

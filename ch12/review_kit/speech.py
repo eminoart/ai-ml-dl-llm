@@ -385,15 +385,26 @@ def load_whisper(name):
                     revision=revision, device=device)
 
 
+def asr_device(asr):
+    """받아쓰기 모델이 도는 장치(GPU 또는 CPU)"""
+    device = getattr(asr, "device", None)  # 가짜 모델에는 없다
+    return "GPU" if getattr(device, "type", "") == "cuda" else "CPU"
+
+
 def transcribe(asr, sounds, every=0.2):
-    """{id: 16kHz 배열}을 한 발화씩 받아쓴다. 표(id·text·seconds)"""
+    """{id: 16kHz 배열}을 한 발화씩 받아쓴다
+
+    표(id·text·seconds·device). device는 시간을 잰 장치
+    """
     rows, step = [], max(1, round(len(sounds) * every))
+    where = asr_device(asr)
     for i, (utt_id, y) in enumerate(sounds.items(), 1):
         start = time.perf_counter()
         out = asr({"raw": y, "sampling_rate": RATE},
                   generate_kwargs=config.WHISPER_OPTIONS)
         rows.append({"id": utt_id, "text": out["text"],
-                     "seconds": round(time.perf_counter() - start, 3)})
+                     "seconds": round(time.perf_counter() - start, 3),
+                     "device": where})
         if i % step == 0 and i < len(sounds):
             print(f"  받아쓰는 중 {i:,}/{len(sounds):,}")
     return pd.DataFrame(rows).set_index("id")
@@ -414,6 +425,13 @@ def load_stt(name):
     """책이 저장한 받아쓰기(시간은 저장 당시 값)"""
     return pd.read_csv(stt_path(name), index_col="id",
                        dtype={"id": str}, keep_default_na=False)
+
+
+def stt_device(run):
+    """받아쓰기 시간을 잰 장치. 장치 칸이 없는 저장본은 CPU"""
+    if "device" not in run:
+        return "CPU"
+    return run["device"].iloc[0]
 
 
 def keep_stt(name, table):
