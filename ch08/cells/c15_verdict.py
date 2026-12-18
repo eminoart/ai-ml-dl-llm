@@ -73,10 +73,10 @@ deep_said = (f"그보다 약 {deep_won} 더 싸서 썼고" if is_win(deep_check)
 llm_said = ("이겼지만 한 건 응답이 1초 넘게 걸렸습니다"
             if is_win(llm_check) else "이겼다고 할 수 없었습니다")
 interview = ("모르면 넘기는 기준을 먼저 정해야 어느 모델이 나은지 잴 수 "
-             "있습니다. 1초 '예/아니요'에서 MFCC 요약과 단순한 분류기만으로"
-             f" 전부 상담원에게 넘길 때보다 1,000건당 약 {saved_won} "
-             f"아꼈고, 사전학습 음성 모델은 {deep_said}, LLM은 "
-             f"{llm_said}.")
+             "있습니다. 1초 영어 '예/아니요'에서 MFCC 요약과 단순한 "
+             "분류기만으로 전부 상담원에게 넘길 때보다 1,000건당 약 "
+             f"{saved_won} 아꼈고, 사전학습 음성 모델은 {deep_said}, "
+             f"LLM은 {llm_said}.")
 print("면접 답변:", interview)
 record_verdict(
     4, 8, front, verdict, interview,

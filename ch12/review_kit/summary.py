@@ -17,7 +17,9 @@ COST = "1,000건당 가정 비용(원)"
 
 def spec(chapter, task, question, metric, base, base_row, data, slots,
          scenario=None, people=None, wait=None, higher=False, when=None):
-    """종합 표 한 줄의 틀. slots: (칸, 판정 번호, 고를 때 이름)
+    """종합 표 한 줄의 틀. slots: (칸, 판정 번호, 고를 때 이름, 방법)
+
+    방법: 그 칸에서 실제로 견준 방법의 짧은 이름(기록의 방법 이름에서)
 
     people: (사람 대비 판정 번호들, 다시 잴 일)
     higher: 주 지표가 클수록 좋은가(기록의 higher_is_better와 대조)
@@ -33,52 +35,59 @@ def spec(chapter, task, question, metric, base, base_row, data, slots,
 ROWS = [
     spec(3, "구매 예측(3장)", "구매 예측에 딥러닝·LLM이 필요한가", COST,
          "랜덤 포레스트", "전통 ML(랜덤 포레스트(깊이 10))", "공개",
-         [("딥러닝", 0, "MLP"), ("LLM", 1, "LLM")]),
+         [("딥러닝", 0, "MLP", "MLP"),
+          ("LLM", 1, "LLM", "제미나이 few-shot")]),
     spec(5, "웨이퍼 8종 분류(5장)",
          "불량 웨이퍼를 골라내는 데 딥러닝이 필요한가",
          "결함 8종 평균 재현율", "손 특징",
          "전통 ML(손 특징 + 부스팅(무게 반비례))", "공개",
-         [("딥러닝", 0, "작은 CNN"), ("LLM", 2, "LLM")], "8종 분류",
+         [("딥러닝", 0, "작은 CNN", "작은 CNN"),
+          ("LLM", 2, "LLM", "제미나이 이미지")], "8종 분류",
          higher=True, when="재검 비용 크면 다시 봄"),
     spec(5, "웨이퍼 새 불량(5장)", "새 불량은 LLM에게 그림만 보여 주면 될까",
          "Donut 재현율", "손 특징(예시 1장)", None, "공개",
-         [("LLM", 0, "LLM(사람 재검)")], "새 불량", higher=True),
+         [("LLM", 0, "LLM(사람 재검)", "few-shot")], "새 불량", higher=True),
     spec(7, "불만 리뷰(7장)", "리뷰 수만 건, LLM에게 맡길 만한가", COST,
          "형태소 TF-IDF", "형태소 단위 TF-IDF + 로지스틱", "공개",
-         [("딥러닝", 0, "미세 조정"), ("LLM", 1, "LLM")]),
+         [("딥러닝", 0, "미세 조정", "KoELECTRA-small"),
+          ("LLM", 1, "LLM", "제미나이 few-shot")]),
     spec(8, "ARS 예/아니요(8장)",
          "'예'와 '아니요'를 알아듣는 데 딥러닝이 필요한가", COST,
          "MFCC", "MFCC + 로지스틱 회귀", "공개(영어 낭독)",
-         [("딥러닝", 0, "wav2vec2"), ("LLM", 1, "LLM")]),
+         [("딥러닝", 0, "wav2vec2", "wav2vec2-base"),
+          ("LLM", 1, "LLM", "제미나이")]),
     spec(9, "통화 받아쓰기(9장)", "이 일에 큰 모델(LLM)이 정말 필요한가, "
          "작은 전용 모델로 충분한가?", "CER 정규화 후(%)", "whisper-tiny",
          "whisper-tiny", "공개 낭독 음성(작가 녹음 대기)",
-         [("딥러닝", 0, "whisper-small"), ("LLM", 2, "제미나이")],
+         [("딥러닝", 0, "whisper-small", "whisper-small"),
+          ("LLM", 2, "제미나이", "제미나이")],
          wait=("recording", "공개 낭독 음성 기준")),
     spec(9, "안내 합성 음성(9장)",
          "사람에게 들려줘도 되는가, 그걸 무엇으로 확인했나?",
          "되돌려 받아쓰기 CER(%)", "청취 평가(사람)", None, "책의 안내 문장",
-         [("딥러닝", None, "Supertonic 3(F1)"),
-          ("LLM", None, "제미나이 TTS(Kore)")],
+         [("딥러닝", None, "Supertonic 3(F1)", "Supertonic 3(F1)"),
+          ("LLM", None, "제미나이 TTS(Kore)", "제미나이 TTS(Kore)")],
          "합성 음성(TTS)", wait=("listening", "청취 대기")),
     spec(10, "위험 장면 찾기(10장)", "위험 장면을 찾는 데 영상 LLM이 필요한가",
          "영상 1시간당 가정 비용(원)", "움직임 규칙",
          "움직임 규칙(프레임 차이)", "합성 창고 영상",
-         [("딥러닝", 0, "임베딩"), ("LLM", 1, "영상 LLM")],
+         [("딥러닝", 0, "임베딩", "ResNet-18 임베딩"),
+          ("LLM", 1, "영상 LLM", "제미나이 영상")],
          people=([2, 3, 4], "실제 영상으로 다시 재기")),
     spec(11, "사내 문서 질문(11장)", "이 일에 지식그래프(가장 무거운 "
          "검색)까지 정말 필요한가, 키워드·벡터 검색으로 충분한가?",
          "1,000문항당 가정 비용(원)", "BM25", "키워드 BM25 + 형태소",
          "가상 사내 문서",
-         [("딥러닝", 0, "벡터"), ("LLM", 1, "지식그래프")],
+         [("딥러닝", 0, "벡터", "벡터 e5-small"),
+          ("LLM", 1, "지식그래프", "지식그래프")],
          people=([3, 4, 5], "실제 문서로 다시 재기")),
 ]
 OUT_OF_VERDICT = {11: "문서 전부 넣기(판정 밖)"}  # 비교용 줄, 판정 밖
 COLUMNS = ["의뢰(장)", "판정 질문", "주 지표(단위)", "기준 방법", "딥러닝",
            "LLM", "사람 대비", "고른 방법", "다시 볼 조건", "근거 숫자",
            "데이터", "상태", "출처"]
-COLUMN_NOTE = ("칸: 9장 받아쓰기는 딥러닝 = whisper-small(대 tiny), LLM = "
-               "제미나이(대 small) · 11장은 딥러닝 = 벡터, LLM = 지식그래프 "
+COLUMN_NOTE = ("칸: 딥러닝·LLM 칸은 근거 숫자에 적은 그 장의 방법 · 9장 "
+               "받아쓰기 딥러닝은 small 대 tiny, LLM은 제미나이 대 small "
                "· 사람 대비 = 10·11장 사람이 전부 하는 기준선과 견준 결과")
 
 
@@ -131,10 +140,10 @@ def table_value(table, name, column):
 
 def slot_cell(part, column, slot, higher=False):
     """딥러닝·LLM 칸 하나 → (결과, 근거 글, 지도에 쓸 숫자)"""
-    _, pick, name = slot
+    _, pick, name, _ = slot
     if pick is None:  # 9장 합성 음성: 판정 없이 청취를 기다림
         value = table_value(part["table"], name, column)
-        return "대기", value, f"{name} {value}"
+        return "대기", value, value
     check = part["checks"][pick]
     value = table_value(part["table"], check["method"], column)
     if value is None:  # 표가 없는 갈래(5장 새 불량)는 3회 범위
@@ -179,7 +188,8 @@ def summary_row(record, row_spec):
         result, value, said = slot_cell(part, column, slot,
                                         row_spec["higher"])
         row[slot[0]], row[f"_{slot[0]} 숫자"] = result, value
-        evidence.append(f"{slot[0]} {said}")
+        row[f"_{slot[0]} 방법"] = slot[3]  # 그 장에서 견준 방법
+        evidence.append(f"{slot[0]} {slot[3]} {said}")
         chosen = slot[2] if result == "이김" else chosen
         if slot[1] is not None:  # 규칙 표기를 그대로 읽으면 안 되는 칸
             row[f"_{slot[0]} 주의"] = part["checks"][slot[1]].get(
@@ -287,7 +297,6 @@ def caveat_lines(table, kinds=("딥러닝", "LLM")):
 
 COLORS = {"이김": "#7a5af5", "흔들림 안": "#d9d9d9", "짐": "#f6c9a8",
           "해당 없음": "#ffffff", "대기": "#ffffff"}
-HEAD_NOTE = {"딥러닝": "벡터 검색", "LLM": "지식그래프"}
 
 
 def verdict_map(table, title="어디서 값을 했나(이 책의 데이터·가정에서)"):
@@ -302,16 +311,15 @@ def verdict_map(table, title="어디서 값을 했나(이 책의 데이터·가�
                 ec="#888888", hatch="//" if result == "대기" else None))
             value = row.get(f"_{kind} 숫자")
             mark = result + ("*" if has_caveat(row, kind) else "")
-            label = mark if is_blank(value) else f"{mark}\n{value}"
+            label = mark  # 판정이 없는 칸은 결과 말만
+            if not is_blank(value):  # 그 장에서 견준 방법과 숫자
+                label += f"\n{row[f'_{kind} 방법']} {value}"
             ax.text(x + 0.48, y + 0.46, label, ha="center", va="center",
                     fontsize=9, color="white" if result == "이김"
                     else "black")
     ax.set_xlim(0, len(kinds))
     ax.set_ylim(len(table), 0)
-    heads = kinds
-    if 11 in set(table["_chapter"]):  # 11장 칸은 검색 방법
-        heads = [f"{k}\n11장은 {HEAD_NOTE[k]}" for k in kinds]
-    ax.set_xticks([0.48, 1.48], heads)
+    ax.set_xticks([0.48, 1.48], kinds)
     ax.set_yticks([y + 0.46 for y in range(len(table))],
                   [f"{t} · {d}" for t, d in zip(table["의뢰(장)"],
                                                  table["데이터"])])
@@ -328,7 +336,7 @@ def verdict_map(table, title="어디서 값을 했나(이 책의 데이터·가�
                        for k in keys], labels=keys, ncol=len(keys),
               loc="upper center", bbox_to_anchor=(0.5, 0), frameon=False)
     notes = caveat_lines(table)
-    small = "칸 숫자는 그 장 단위 · 줄끼리 견주지 않음"
+    small = "칸 = 그 장에서 견준 방법 · 숫자는 그 장 단위 · 줄끼리 견주지 않음"
     if notes:
         small += " · *: 규칙 표기와 본문 해석이 다름(아래 줄)"
     fig.text(0.99, 0.01, small, ha="right", fontsize=8)
@@ -443,6 +451,48 @@ def report_readme(table, out, read=None):
     out.write_text("\n\n".join(parts) + "\n", encoding="utf-8")
     print(f"보고서: {out} · 의뢰 절 {len(picked)}개")
     return out
+
+
+MY_TRY_KEYS = ("장", "바꾼 조건", "결과", "내 판단", "한계")
+MY_TRY_HINT = {"내 판단": "판정이 바뀌었나, 그래서 무엇을 고르나",
+               "한계": "이 결과를 어디까지 믿나, 무엇으로 다시 재나"}
+MY_TRY_HEAD = "## 내 실험"
+
+
+def my_try_section(my_try):
+    """'내 실험' 절: 앞 장 고쳐 보기에서 바꾼 조건 하나와 내 판단"""
+    missing = [key for key in MY_TRY_KEYS if key not in my_try]
+    if missing:
+        raise ValueError(f"MY_TRY에 없는 칸: {missing}")
+    lines = [f"{MY_TRY_HEAD}({my_try['장']}장 고쳐 보기)"]
+    for key in MY_TRY_KEYS[1:]:
+        said = str(my_try[key] or "").strip()  # 비우면 빈칸 안내
+        if not said:
+            said = WRITE.format(MY_TRY_HINT.get(key, key))
+        lines.append(f"**{key}**: {said}")
+    lines.append(f"<small>출처: 내가 쓴 것 · {my_try['장']}장 「고쳐 "
+                 "보기」를 내가 돌린 결과와 내 판단(책 저장본 아님)</small>")
+    return "\n\n".join(lines)
+
+
+def add_my_try(path, my_try):
+    """보고서 README 끝에 '내 실험' 절을 붙인다(다시 실행하면 바꿔 씀)"""
+    path = Path(path)
+    if not path.exists():
+        raise FileNotFoundError(f"{path}가 없습니다: c04 셀을 먼저 "
+                                "실행하세요")
+    text = path.read_text(encoding="utf-8")
+    text = text.split(f"\n{MY_TRY_HEAD}(")[0].rstrip("\n")  # 옛 절은 뺌
+    section = my_try_section(my_try)
+    path.write_text(f"{text}\n\n{section}\n", encoding="utf-8")
+    print(f"보고서: {path} · 내 실험 절 붙임")
+    print(section.replace("\n\n", "\n"))  # 빈 줄 없이 보여 준다
+    blank = [k for k in MY_TRY_HINT if WRITE.format(MY_TRY_HINT[k])
+             in section]
+    if blank:
+        print(f"빈칸 {len(blank)}개({'·'.join(blank)}): MY_TRY에 직접 "
+              "쓰고 다시 실행하세요")
+    return path
 
 
 # 구글(제미나이) API 키 모양만 본다. 다른 서비스 키는 못 잡는다

@@ -59,27 +59,26 @@ heavy = [n for n, c in (("임베딩 찾기", deep_check),
                         ("영상 LLM", llm_check)) if is_win(c)]
 if heavy:  # 조사 은/는은 마지막 이름을 따른다(LLM은, 찾기는)
     names = "·".join(heavy)
-    said = f"{names}{topic(names)} 움직임 규칙보다 범위를 넘어 쌌습니다"
+    said = f"{names}{topic(names)} 그보다 범위를 넘어 쌌습니다"
 else:
-    said = ("임베딩 찾기와 영상 LLM은 움직임 규칙보다 싸다고 할 수 "
-            "없었습니다")
+    said = "임베딩 찾기와 영상 LLM은 그보다 싸다고 할 수 없었습니다"
+if len(dear) == len(all_checks):
+    lead = "어느 AI도 사람이 전부 보는 것보다 싸지 않아 사람이 계속 봅니다"
+elif cheap:
+    lead = f"사람이 전부 보는 것보다 {'·'.join(cheap)}만 쌌습니다"
+else:
+    lead = "어느 방법도 사람이 전부 보는 것보다 싸다고 할 수 없었습니다"
 if "움직임 규칙" in cheap:
-    than_all = "사람이 전부 보는 것보다 쌌고"
+    than_all = "찾아 사람이 전부 보는 것보다 쌌고"
 elif "움직임 규칙" in dear:
-    than_all = "놓친 사건 때문에 사람이 전부 보는 것보다 비쌌고"
+    than_all = "찾았지만 놓친 사건 때문에 비쌌고"
 else:
-    than_all = "사람이 전부 보는 것보다 싸다고 할 수 없었고"
+    than_all = "찾았지만 사람이 전부 보는 것보다 싸다고 할 수 없었고"
 motion_main = found["움직임 규칙"]["main"]
-seen_text = (f"({motion_main['seen']}건은 다시 볼 구간에 들어 사람이 봄)"
-             if motion_main["seen"] else "")
 interview = (
-    "장면 찾기는 모델보다 정답 구간을 먼저 정합니다. 정답이 흔들리는 "
-    "만큼은 차이로 치지 않습니다. 합성 창고 영상에서 움직임 규칙은 위험 "
-    f"장면 {len(truth)}건 중 {motion_main['found']}건을 찾고{seen_text}"
-    f" 영상의 {base['share']:.0f}%를 사람이 다시 보게 해 "
-    f"{than_all}, {said}. 영상 LLM은 영상 1분에 약 "
-    f"{won(fee_minute):,}원이 들고, 실제 카메라에서는 조명 변화부터 "
-    "다시 확인해야 합니다.")
+    f"합성 창고 영상에서는 {lead}. 움직임 규칙은 위험 장면 "
+    f"{len(truth)}건 중 {motion_main['found']}건을 {than_all}, "
+    f"{said}. 실제 카메라에서는 조명 변화부터 다시 확인해야 합니다.")
 print("면접 답변:", interview)
 for check in (deep_check, llm_check):
     check["base"] = "움직임 규칙"
